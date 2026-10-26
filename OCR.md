@@ -117,4 +117,4 @@ pdfcpu2 ocr scan.pdf scan_ocr.pdf && pdfcpu2 extract -m text scan_ocr.pdf corpus
 
 - Handwriting, exotic scripts outside the model's dictionary, and severely degraded scans will degrade in quality like any OCR engine — validate on your corpus.
 - The invisible layer stores recognized *lines*; it does not preserve style information (bold/italic/font).
-- `render` (page rasterization of arbitrary PDFs) is planned but not yet available — see [[Roadmap]].
+- For arbitrary (non-scan) PDFs, page rasterization is available via [[Render]], and [[Solidify]] can freeze a whole document into image-only pages.

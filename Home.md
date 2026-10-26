@@ -12,6 +12,7 @@
 | **Go native** | The embedded PP-OCRv6 detection/recognition models run on a pure Go inference engine — fp32 scalar math, goroutine-parallel, no cgo, no ONNX runtime. |
 | **Offline first** | Models are embedded in the binary (`ppocr.bin`, ~6 MB). `-o` disables all HTTP traffic. Nothing leaves your machine. |
 | **PDFBox-grade extraction** | Text extraction output is aligned with Apache PDFBox's default extractor, tuned via differential testing over a corpus of 1200+ real-world Chinese PDFs spanning different eras. |
+| **Rendering built in** | `render` rasterizes pages to PNG/JPEG with a self-contained pure-Go engine; `solidify` rebuilds pages as image-only pages to stop copying and editing. |
 | **CJK friendly** | ToUnicode CMaps, legacy GBK/Big5 encodings, Adobe-GB1/CNS1 CID fallbacks, embedded TrueType cmaps — plus PP-OCR models trained on Chinese + English. |
 | **AI-workflow ready** | Streams in (`-`) and out (`-`), page selection, JSON output, context-based Go API with cancellation — built for pipelines, RAG ingestion and agent tooling. |
 
@@ -77,14 +78,15 @@ See [[OCR]] for details.
 | --- | --- | --- |
 | Plain-text extraction (PDFBox-compatible) | `extract -m text` | Available — [[Text Extraction]] |
 | Invisible OCR text layer for scans | `ocr` | Available — [[OCR]] |
-| Page rendering / rasterization | `render` | Planned — [[Roadmap]] |
+| Page rendering / rasterization | `render` | Available — [[Render]] |
+| Content freezing (image-only pages) | `solidify` | Available — [[Solidify]] |
 
 Everything else — validation, optimization, encryption, page assembly, stamps, forms, signatures, … — is inherited from upstream pdfcpu and fully documented in this wiki, command by command, with both CLI usage and Go code. See the sidebar.
 
 ## Documentation map
 
 - **Getting started**: [[Installation]] · [[Quick Tour]] · [[Configuration]] · [[Page Selection]] · [[Passwords and Global Flags]]
-- **Fork features**: [[Text Extraction]] · [[OCR]] · [[Roadmap]]
+- **Fork features**: [[Text Extraction]] · [[OCR]] · [[Render]] · [[Solidify]] · [[Roadmap]]
 - **Inspect**: [[Validate]] · [[Info]] · [[Paper]]
 - **Document**: [[Merge]] · [[Split]] · [[Trim]] · [[Collect]] · [[Optimize]] · [[Create]] · [[Import Images]]
 - **Pages**: [[Pages]] · [[Rotate]] · [[Resize]] · [[Crop]] · [[Boxes]] · [[N-Up]] · [[Grid]] · [[Booklet]] · [[Zoom]] · [[Cut]] · [[N-Down]] · [[Poster]]
@@ -102,4 +104,4 @@ pdfcpu2 is a hard fork of [pdfcpu](https://github.com/pdfcpu/pdfcpu) (Apache 2.0
 
 ## License
 
-Apache License 2.0, same as upstream. The embedded Adobe CID→Unicode tables are derived from Adobe's UCS2 CMap resources (Adobe BSD-style license).
+Apache License 2.0, same as upstream. This software embeds **vivo Sans Light** as the fallback font used for rendering text whose fonts are not embedded in a PDF (vivo Sans license: credited in-software, no modification or standalone redistribution; see `pkg/render/internal/fallbackfont/vivoSans-LICENSE.txt`). The embedded Adobe CID→Unicode tables are derived from Adobe's UCS2 CMap resources (Adobe BSD-style license).

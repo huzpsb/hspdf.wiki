@@ -6,17 +6,15 @@ pdfcpu2 evolves driven by real pipeline needs. Status of the fork-specific featu
 | --- | --- | --- |
 | Plain-text extraction (PDFBox-compatible) | `extract -m text` | ✅ Available — [[Text Extraction]] |
 | Embedded offline OCR (PP-OCRv6 tiny) | `ocr` | ✅ Available — [[OCR]] |
-| Page rendering / rasterization | `render` | 🚧 **Planned — not yet implemented** |
+| Page rendering / rasterization | `render` | ✅ Available — [[Render]] |
+| Content freezing (image-only pages) | `solidify` | ✅ Available — [[Solidify]] |
 
-## render (planned)
+## Ideas under consideration
 
-Rasterize PDF pages to images (PNG/JPEG) with configurable DPI, page selection and output naming — the missing piece for fully self-contained PDF→image→OCR and PDF→thumbnail workflows, without poppler/mupdf dependencies.
+- JPX (JPEG 2000) and JBIG2 image decoding in the rasterizer (currently a gray placeholder + warning).
+- OCR model upgrades (PP-OCRv6 small/medium) behind the same `ocr` interface.
 
-Planned shape:
-
-```sh
-pdfcpu2 render -pages 1-10 -dpi 200 in.pdf ./pages
-```
+Nothing here is promised; priorities follow real pipeline needs.
 
 ## Everything else
 

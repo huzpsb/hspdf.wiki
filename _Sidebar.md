@@ -11,6 +11,8 @@
 **Fork features**
 - [[Text Extraction]]
 - [[OCR]]
+- [[Render]]
+- [[Solidify]]
 - [[Roadmap]]
 
 **Inspect**

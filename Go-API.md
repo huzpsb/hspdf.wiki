@@ -20,6 +20,7 @@ Every operation comes in up to three shapes — pick per use case:
 | Streams | `(ctx, rs io.ReadSeeker, w io.Writer, …)` | piping, in-memory, network storage |
 | Files | `(ctx, inFile, outFile string, …)` | simplest; staging handled for you |
 | Incremental | `…AsIncrement(ctx, rws io.ReadWriteSeeker, …)` | append an update instead of rewriting (annotations) |
+| Digest | `(ctx, rs, …, digest func(T) error, conf)` | fan results out yourself (extraction, rendering) |
 
 ```go
 package main
@@ -97,5 +98,6 @@ Errors are wrapped with operation context and are safe to present to users. Pani
 | Option/model types | `pkg/pdfcpu/model` |
 | Core operations, form types, bookmarks, text extraction types | `pkg/pdfcpu` |
 | Color, geometry primitives | `pkg/pdfcpu/types`, `pkg/pdfcpu/color` |
+| Page rasterizer | `pkg/render` (usually via `api.RenderPages` / `api.Solidify`) |
 | Embedded OCR engine | `pkg/ocr` (usually via `api.OCRFile`) |
 | Logging | `pkg/log` |
