@@ -82,13 +82,14 @@ See [[OCR]] for details.
 | Page rendering / rasterization | `render` | Available — [[Render]] |
 | Content freezing (image-only pages) | `solidify` | Available — [[Solidify]] |
 | Glyph obfuscation (anti text extraction) | `obfuscate` | Available — [[Obfuscate]] |
+| Local web app (WebAssembly, files never leave the device) | <https://huzpsb.github.io/pdfcpu2/> | Available — [[Web UI]] |
 
 Everything else — validation, optimization, encryption, page assembly, stamps, forms, signatures, … — is inherited from upstream pdfcpu and fully documented in this wiki, command by command, with both CLI usage and Go code. See the sidebar.
 
 ## Documentation map
 
 - **Getting started**: [[Installation]] · [[Quick Tour]] · [[Configuration]] · [[Page Selection]] · [[Passwords and Global Flags]]
-- **Fork features**: [[Text Extraction]] · [[OCR]] · [[Render]] · [[Solidify]] · [[Obfuscate]] · [[Roadmap]]
+- **Fork features**: [[Text Extraction]] · [[OCR]] · [[Render]] · [[Solidify]] · [[Obfuscate]] · [[Web UI]] · [[Roadmap]]
 - **Inspect**: [[Validate]] · [[Info]] · [[Paper]]
 - **Document**: [[Merge]] · [[Split]] · [[Trim]] · [[Collect]] · [[Optimize]] · [[Create]] · [[Import Images]]
 - **Pages**: [[Pages]] · [[Rotate]] · [[Resize]] · [[Crop]] · [[Boxes]] · [[N-Up]] · [[Grid]] · [[Booklet]] · [[Zoom]] · [[Cut]] · [[N-Down]] · [[Poster]]
