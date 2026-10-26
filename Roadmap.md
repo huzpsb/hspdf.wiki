@@ -8,6 +8,7 @@ pdfcpu2 evolves driven by real pipeline needs. Status of the fork-specific featu
 | Embedded offline OCR (PP-OCRv6 tiny) | `ocr` | ✅ Available — [[OCR]] |
 | Page rendering / rasterization | `render` | ✅ Available — [[Render]] |
 | Content freezing (image-only pages) | `solidify` | ✅ Available — [[Solidify]] |
+| Glyph obfuscation (anti text extraction) | `obfuscate` | ✅ Available — [[Obfuscate]] |
 
 ## Ideas under consideration
 

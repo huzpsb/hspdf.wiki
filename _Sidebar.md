@@ -13,6 +13,7 @@
 - [[OCR]]
 - [[Render]]
 - [[Solidify]]
+- [[Obfuscate]]
 - [[Roadmap]]
 
 **Inspect**

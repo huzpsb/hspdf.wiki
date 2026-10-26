@@ -140,3 +140,4 @@ The extractor is regression-tested against PDFBox output over a 1200+ document c
 
 - [[Extract Images]] · [[Extract Fonts]] · [[Extract Content]] · [[Extract Pages]] · [[Extract Metadata]]
 - [[OCR]]
+- [[Obfuscate]] — how to make text extraction of a document fail on purpose.

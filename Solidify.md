@@ -77,5 +77,6 @@ func main() {
 
 ## See also
 
+- [[Obfuscate]] — the vector-text alternative: destroy the extraction mappings, keep the original text drawing.
 - [[Render]] — the rasterizer behind it, with capability details.
 - [[Watermark]] / [[Stamp]] — additive alternatives when you don't need to destroy content.

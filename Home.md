@@ -13,6 +13,7 @@
 | **Offline first** | Models are embedded in the binary (`ppocr.bin`, ~6 MB). `-o` disables all HTTP traffic. Nothing leaves your machine. |
 | **PDFBox-grade extraction** | Text extraction output is aligned with Apache PDFBox's default extractor, tuned via differential testing over a corpus of 1200+ real-world Chinese PDFs spanning different eras. |
 | **Rendering built in** | `render` rasterizes pages to PNG/JPEG with a self-contained pure-Go engine; `solidify` rebuilds pages as image-only pages to stop copying and editing. |
+| **Anti-scraping** | `obfuscate` garbage fills the `cmap`/`ToUnicode` mappings of embedded CID fonts — rendering stays pixel-identical, extraction yields garbage. |
 | **CJK friendly** | ToUnicode CMaps, legacy GBK/Big5 encodings, Adobe-GB1/CNS1 CID fallbacks, embedded TrueType cmaps — plus PP-OCR models trained on Chinese + English. |
 | **AI-workflow ready** | Streams in (`-`) and out (`-`), page selection, JSON output, context-based Go API with cancellation — built for pipelines, RAG ingestion and agent tooling. |
 
@@ -80,13 +81,14 @@ See [[OCR]] for details.
 | Invisible OCR text layer for scans | `ocr` | Available — [[OCR]] |
 | Page rendering / rasterization | `render` | Available — [[Render]] |
 | Content freezing (image-only pages) | `solidify` | Available — [[Solidify]] |
+| Glyph obfuscation (anti text extraction) | `obfuscate` | Available — [[Obfuscate]] |
 
 Everything else — validation, optimization, encryption, page assembly, stamps, forms, signatures, … — is inherited from upstream pdfcpu and fully documented in this wiki, command by command, with both CLI usage and Go code. See the sidebar.
 
 ## Documentation map
 
 - **Getting started**: [[Installation]] · [[Quick Tour]] · [[Configuration]] · [[Page Selection]] · [[Passwords and Global Flags]]
-- **Fork features**: [[Text Extraction]] · [[OCR]] · [[Render]] · [[Solidify]] · [[Roadmap]]
+- **Fork features**: [[Text Extraction]] · [[OCR]] · [[Render]] · [[Solidify]] · [[Obfuscate]] · [[Roadmap]]
 - **Inspect**: [[Validate]] · [[Info]] · [[Paper]]
 - **Document**: [[Merge]] · [[Split]] · [[Trim]] · [[Collect]] · [[Optimize]] · [[Create]] · [[Import Images]]
 - **Pages**: [[Pages]] · [[Rotate]] · [[Resize]] · [[Crop]] · [[Boxes]] · [[N-Up]] · [[Grid]] · [[Booklet]] · [[Zoom]] · [[Cut]] · [[N-Down]] · [[Poster]]
