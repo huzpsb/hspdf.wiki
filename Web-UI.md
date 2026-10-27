@@ -9,7 +9,7 @@ pdfcpu2 also ships as a **local-first web app**: <https://huzpsb.github.io/pdfcp
 | Group | Tools |
 | --- | --- |
 | Security | encrypt (AES/RC4, user/owner password, permissions), decrypt |
-| Content | OCR, solidify, obfuscate, optimize, extract text, watermark / stamp (text or image) |
+| Content | Replace text, OCR, solidify, obfuscate, optimize, extract text, watermark / stamp (text or image) |
 | Pages | split (span / page numbers / bookmarks), merge (reorder + seam preview), images → PDF |
 | Advanced | attachments (list / add / remove / extract), signatures (validate / remove) |
 | Batch | apply one tool to many files at once, results returned as a ZIP |

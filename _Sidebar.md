@@ -12,6 +12,7 @@
 - [[Text Extraction]]
 - [[OCR]]
 - [[Render]]
+- [[Replace]]
 - [[Solidify]]
 - [[Obfuscate]]
 - [[Web UI]]

@@ -9,9 +9,12 @@ pdfcpu2 evolves driven by real pipeline needs. Status of the fork-specific featu
 | Page rendering / rasterization | `render` | ✅ Available — [[Render]] |
 | Content freezing (image-only pages) | `solidify` | ✅ Available — [[Solidify]] |
 | Glyph obfuscation (anti text extraction) | `obfuscate` | ✅ Available — [[Obfuscate]] |
+| Text replacement (embedded vivo Sans subsets) | `replace` | ✅ Available — [[Replace]] |
 
 ## Ideas under consideration
 
+- Garbage-collecting original fonts that lost all glyphs to `replace` (subset fonts are already reused and extended across runs; font garbage is currently left to `optimize`).
+- Long-tail `replace` coverage: horizontal-line matching leaves rare residues (skewed baselines, split columns); PDFBox occasionally extracts fewer replacement glyphs than drawn.
 - JPX (JPEG 2000) and JBIG2 image decoding in the rasterizer (currently a gray placeholder + warning).
 - OCR model upgrades (PP-OCRv6 small/medium) behind the same `ocr` interface.
 

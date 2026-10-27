@@ -14,6 +14,7 @@
 | **PDFBox-grade extraction** | Text extraction output is aligned with Apache PDFBox's default extractor, tuned via differential testing over a corpus of 1200+ real-world Chinese PDFs spanning different eras. |
 | **Rendering built in** | `render` rasterizes pages to PNG/JPEG with a self-contained pure-Go engine; `solidify` rebuilds pages as image-only pages to stop copying and editing. |
 | **Anti-scraping** | `obfuscate` garbage fills the `cmap`/`ToUnicode` mappings of embedded CID fonts — rendering stays pixel-identical, extraction yields garbage. |
+| **Text replacement** | `replace` surgically deletes matched text from the content streams and redraws the replacement in place (original transform, size and color preserved) using one reusable embedded vivo Sans subset — see [[Replace]]. |
 | **CJK friendly** | ToUnicode CMaps, legacy GBK/Big5 encodings, Adobe-GB1/CNS1 CID fallbacks, embedded TrueType cmaps — plus PP-OCR models trained on Chinese + English. |
 | **AI-workflow ready** | Streams in (`-`) and out (`-`), page selection, JSON output, context-based Go API with cancellation — built for pipelines, RAG ingestion and agent tooling. |
 
