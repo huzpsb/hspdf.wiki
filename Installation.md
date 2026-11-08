@@ -1,22 +1,22 @@
 # Installation
 
-pdfcpu2 is a single static binary built from pure Go. No runtime dependencies, no cgo, no system libraries.
+hspdf is a single static binary built from pure Go. No runtime dependencies, no cgo, no system libraries.
 
 ## From source
 
 ```sh
-git clone https://github.com/huzpsb/pdfcpu2.git
-cd pdfcpu2
+git clone https://github.com/huzpsb/hspdf.git
+cd hspdf
 go mod vendor   # vendor/ is not committed; regenerate before building
-go build ./cmd/pdfcpu2
+go build ./cmd/hspdf
 ```
 
-The resulting `pdfcpu2` (or `pdfcpu2.exe`) is fully self-contained: fonts, core PDF resources and the embedded OCR models are compiled in. Cross-compile anywhere Go runs:
+The resulting `hspdf` (or `hspdf.exe`) is fully self-contained: fonts, core PDF resources and the embedded OCR models are compiled in. Cross-compile anywhere Go runs:
 
 ```sh
-GOOS=linux   GOARCH=amd64 go build -o pdfcpu2_linux_amd64       ./cmd/pdfcpu2
-GOOS=darwin  GOARCH=arm64 go build -o pdfcpu2_darwin_arm64      ./cmd/pdfcpu2
-GOOS=windows GOARCH=amd64 go build -o pdfcpu2_windows_amd64.exe ./cmd/pdfcpu2
+GOOS=linux   GOARCH=amd64 go build -o hspdf_linux_amd64       ./cmd/hspdf
+GOOS=darwin  GOARCH=arm64 go build -o hspdf_darwin_arm64      ./cmd/hspdf
+GOOS=windows GOARCH=amd64 go build -o hspdf_windows_amd64.exe ./cmd/hspdf
 ```
 
 > Offline build environments need a populated module cache before `go mod vendor` succeeds.
@@ -24,13 +24,13 @@ GOOS=windows GOARCH=amd64 go build -o pdfcpu2_windows_amd64.exe ./cmd/pdfcpu2
 ## Using it as a Go library
 
 ```sh
-go get github.com/huzpsb/pdfcpu2
+go get github.com/huzpsb/hspdf
 ```
 
 ```go
 import (
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 ```
 
@@ -39,42 +39,42 @@ See [[Go API]] for the package layout and coding patterns.
 ## Shell completion
 
 ```sh
-pdfcpu2 completion bash       # bash
-pdfcpu2 completion zsh        # zsh
-pdfcpu2 completion fish       # fish
-pdfcpu2 completion powershell # PowerShell
+hspdf completion bash       # bash
+hspdf completion zsh        # zsh
+hspdf completion fish       # fish
+hspdf completion powershell # PowerShell
 ```
 
 Example (bash, persistent):
 
 ```sh
-pdfcpu2 completion bash > /etc/bash_completion.d/pdfcpu2
+hspdf completion bash > /etc/bash_completion.d/hspdf
 ```
 
 Example (PowerShell, current session):
 
 ```powershell
-pdfcpu2 completion powershell | Out-String | Invoke-Expression
+hspdf completion powershell | Out-String | Invoke-Expression
 ```
 
 ## First run
 
-Most commands work out of the box with zero configuration. On first use pdfcpu2 may create a small configuration directory (`config.yml`, user fonts, trusted certificates) — see [[Configuration]] to control, relocate or disable that.
+Most commands work out of the box with zero configuration. On first use hspdf may create a small configuration directory (`config.yml`, user fonts, trusted certificates) — see [[Configuration]] to control, relocate or disable that.
 
 ```sh
-pdfcpu2 validate in.pdf
+hspdf validate in.pdf
 ```
 
 To run fully stateless without touching the file system:
 
 ```sh
-pdfcpu2 --conf disable validate in.pdf
+hspdf --conf disable validate in.pdf
 ```
 
 ## Verify your build
 
 ```sh
-pdfcpu2 version
-pdfcpu2 paper          # lists supported paper sizes
-pdfcpu2 fonts list     # lists usable fonts incl. the 14 core fonts
+hspdf version
+hspdf paper          # lists supported paper sizes
+hspdf fonts list     # lists usable fonts incl. the 14 core fonts
 ```

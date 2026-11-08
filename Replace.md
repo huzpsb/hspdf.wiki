@@ -3,9 +3,9 @@
 `replace` removes every occurrence of a find string from the selected pages and draws the replacement with an embedded subset of the bundled vivo Sans. The original glyphs are surgically deleted from the content streams (page content and Form XObjects); the replacement preserves the original text transform, font size, spacings, rise, render mode and fill color, anchored at the visually topmost-left glyph of each occurrence.
 
 ```sh
-pdfcpu2 replace -f "old text" -r "new text" in.pdf out.pdf
-pdfcpu2 replace -f "DRAFT" in.pdf out.pdf          # deletion only
-pdfcpu2 replace -f "old" -r "new" -p 1-10 in.pdf out.pdf
+hspdf replace -f "old text" -r "new text" in.pdf out.pdf
+hspdf replace -f "DRAFT" in.pdf out.pdf          # deletion only
+hspdf replace -f "old" -r "new" -p 1-10 in.pdf out.pdf
 ```
 
 Flags must precede the positional arguments (see [[Passwords-and-Global-Flags]]).
@@ -17,7 +17,7 @@ Flags must precede the positional arguments (see [[Passwords-and-Global-Flags]])
 3. **Delete** — matched show ops are rewritten in place: fully matched ops disappear (the state side effects of `'` and `"` are replayed), partially matched ops are rebuilt with TJ adjustments that compensate the removed advances so surviving glyphs keep their exact positions.
 4. **Draw** — the replacement text is drawn once per occurrence, anchored at the visually topmost-left matched glyph, replaying the original text matrix (position/rotation/skew/scale), `Tf` size, `Tc/Tw/Tz/Ts`, render mode and fill color. Bold originals are approximated with fill+stroke (`2 Tr`).
 
-Replacement glyphs always come from a **subset of the bundled vivo Sans** (see [[Home]] license notes), embedded as a Type0/CIDFontType2 font with Identity-H encoding and a ToUnicode CMap — replaced text stays selectable, extractable and copy-pastable in any viewer. The subset is **reused and extended across runs**: one fixed font (`pdfcpu2-replace`) carries all replacement glyphs, existing codes stay stable and new runes are appended; font garbage is left to `optimize`.
+Replacement glyphs always come from a **subset of the bundled vivo Sans** (see [[Home]] license notes), embedded as a Type0/CIDFontType2 font with Identity-H encoding and a ToUnicode CMap — replaced text stays selectable, extractable and copy-pastable in any viewer. The subset is **reused and extended across runs**: one fixed font (`hspdf-replace`) carries all replacement glyphs, existing codes stay stable and new runes are appended; font garbage is left to `optimize`.
 
 ## API
 

@@ -5,11 +5,11 @@ List supported fonts, install TrueType fonts/collections for stamps and watermar
 ## Command line
 
 ```sh
-pdfcpu2 fonts list                       # built-in (14 core fonts) + installed user fonts
-pdfcpu2 fonts install my-font.ttf        # .ttf and .ttc
-pdfcpu2 fonts install a.ttf b.ttf c.ttf
-pdfcpu2 fonts cheatsheet                 # cheat sheet PDFs for user fonts
-pdfcpu2 fonts cheatsheet my-font.ttf     # specific font
+hspdf fonts list                       # built-in (14 core fonts) + installed user fonts
+hspdf fonts install my-font.ttf        # .ttf and .ttc
+hspdf fonts install a.ttf b.ttf c.ttf
+hspdf fonts cheatsheet                 # cheat sheet PDFs for user fonts
+hspdf fonts cheatsheet my-font.ttf     # specific font
 ```
 
 Installed fonts become available to `stamp` / `watermark` / `create` by name (`font: MyFont`). Core fonts: Helvetica, Times, Courier (+ bold/italic variants), Symbol, ZapfDingbats — always available, never embedded.
@@ -25,7 +25,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/api"
 )
 
 func main() {

@@ -5,7 +5,7 @@ Export all document metadata: the info dictionary (title, author, subject, keywo
 ## Command line
 
 ```sh
-pdfcpu2 extract -m meta in.pdf outDir
+hspdf extract -m meta in.pdf outDir
 ```
 
 Writes `<inBase>.xml` (+ XMP if present) into `outDir`.
@@ -20,9 +20,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {
@@ -45,4 +45,4 @@ func main() {
 }
 ```
 
-Quick summaries without extraction: [[Info]] (`pdfcpu2 info`), [[Keywords]], [[Properties]].
+Quick summaries without extraction: [[Info]] (`hspdf info`), [[Keywords]], [[Properties]].

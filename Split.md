@@ -5,7 +5,7 @@ Split a PDF into a set of PDFs in an output directory — by fixed span, along b
 ## Command line
 
 ```
-pdfcpu2 split [-m span|bookmark|page] inFile outDir [ span | pageNr... ]
+hspdf split [-m span|bookmark|page] inFile outDir [ span | pageNr... ]
 ```
 
 | Mode | Meaning | Extra arg |
@@ -15,10 +15,10 @@ pdfcpu2 split [-m span|bookmark|page] inFile outDir [ span | pageNr... ]
 | `page` | split before the given page numbers | page numbers |
 
 ```sh
-pdfcpu2 split in.pdf .              # one file per page: in_1.pdf, in_2.pdf, ...
-pdfcpu2 split in.pdf . 2            # in_1-2.pdf, in_3-4.pdf, ...
-pdfcpu2 split -m bookmark in.pdf .  # in_bm1Title_1-4.pdf, ...
-pdfcpu2 split -m page in.pdf . 2 4 10   # in_1.pdf, in_2-3.pdf, in_4-9.pdf, in_10-20.pdf
+hspdf split in.pdf .              # one file per page: in_1.pdf, in_2.pdf, ...
+hspdf split in.pdf . 2            # in_1-2.pdf, in_3-4.pdf, ...
+hspdf split -m bookmark in.pdf .  # in_bm1Title_1-4.pdf, ...
+hspdf split -m page in.pdf . 2 4 10   # in_1.pdf, in_2-3.pdf, in_4-9.pdf, in_10-20.pdf
 ```
 
 ## Go API
@@ -29,8 +29,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

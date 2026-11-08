@@ -1,6 +1,6 @@
 # Web UI
 
-pdfcpu2 also ships as a **local-first web app**: <https://huzpsb.github.io/pdfcpu2/>. The Go engine is compiled to WebAssembly and runs inside a Web Worker in your tab — files are opened, processed and written back **on your device**. There is no backend and no upload endpoint; the only network traffic is the download of the app itself from GitHub Pages.
+hspdf also ships as a **local-first web app**: <https://huzpsb.github.io/hspdf/>. The Go engine is compiled to WebAssembly and runs inside a Web Worker in your tab — files are opened, processed and written back **on your device**. There is no backend and no upload endpoint; the only network traffic is the download of the app itself from GitHub Pages.
 
 > Use it when you cannot install a binary: a locked-down machine, someone else's computer, or a quick one-off task. Documents stay exactly as local as with the CLI.
 
@@ -8,7 +8,7 @@ pdfcpu2 also ships as a **local-first web app**: <https://huzpsb.github.io/pdfcp
 
 | Group | Tools |
 | --- | --- |
-| Security | encrypt (AES/RC4, user/owner password, permissions), decrypt |
+| Security | encrypt (AES/RC4, user/owner password, per-flag permissions, viewer preferences, PDF 2.0 output), decrypt, timestamp |
 | Content | Replace text, OCR, solidify, obfuscate, optimize, extract text, watermark / stamp (text or image) |
 | Pages | split (span / page numbers / bookmarks), merge (reorder + seam preview), images → PDF |
 | Advanced | attachments (list / add / remove / extract), signatures (validate / remove) |
@@ -25,12 +25,13 @@ These map 1:1 to the CLI commands documented in this wiki — the web app calls 
 
 ## Preferences
 
-Language (English / 中文), theme (light / dark / system), thumbnail resolution (72–150 dpi) and auto-download live in `localStorage` only — as do the last used values of each form. Nothing is sent anywhere.
+Language (English / 中文), theme (light / dark / system), thumbnail resolution (72–150 dpi), auto-download and the **timestamp service (TSA)** live in `localStorage` only — as do the last used values of each form. Nothing is sent anywhere except the document digest of the timestamp tool, which goes to the configured TSA (default `https://tsa.868322.xyz/`, a Cloudflare-fronted DigiCert; clearing the field falls back to `http://timestamp.digicert.com`).
 
 ## Caveats
 
 - The wasm engine is ~40 MB; the first visit takes a moment, afterwards it is served from the browser cache.
 - Browser OCR runs single-threaded — expect minutes per scanned page. For larger jobs use the CLI, which parallelizes across cores.
+- The timestamp tool contacts the configured TSA over HTTPS; a browser-side failure means the TSA (or its proxy) lacks CORS headers — the CLI has no such restriction.
 - The web app covers the everyday subset of commands; the CLI remains the full surface.
 
 ## Deployment
@@ -40,5 +41,5 @@ The app is the `webui/static` directory. CI builds `app.wasm` (`GOOS=js GOARCH=w
 ## See also
 
 - [[Installation]] — the CLI binary
-- [[OCR]] · [[Text Extraction]] · [[Solidify]] · [[Obfuscate]] — the tools behind most web app buttons
+- [[OCR]] · [[Text Extraction]] · [[Solidify]] · [[Obfuscate]] · [[Timestamp]] — the tools behind most web app buttons
 - [[Go API]] — the layer the wasm bridge calls

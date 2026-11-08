@@ -1,6 +1,6 @@
 # Go API
 
-Everything the CLI does is available as a Go API. pdfcpu2 keeps pdfcpu's four-layer architecture:
+Everything the CLI does is available as a Go API. hspdf keeps pdfcpu's four-layer architecture:
 
 ```
 pkg/pdfcpu/model   — document model: XRefTable, Context, Configuration, option types
@@ -29,8 +29,8 @@ import (
 	"context"
 	"os"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

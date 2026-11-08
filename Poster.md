@@ -5,7 +5,7 @@ Tile a page **up** into a poster: optionally scale the page, then cut it into ti
 ## Command line
 
 ```
-pdfcpu2 poster [-p pageSelection] description inFile outDir [outFile]
+hspdf poster [-p pageSelection] description inFile outDir [outFile]
 ```
 
 `<description>` — comma-separated:
@@ -20,9 +20,9 @@ pdfcpu2 poster [-p pageSelection] description inFile outDir [outFile]
 | `border:` | content region border |
 
 ```sh
-pdfcpu2 poster 'f:A4' in.pdf outDir              # A2 page → 2x2 grid of A4
-pdfcpu2 poster 'f:A4, scale:2.0' in.pdf outDir   # scale to A0 → 4x4 grid of A4
-pdfcpu2 poster 'dim:15 10, margin:1, bgcol:DarkGray, border:on' in.pdf outDir -u cm
+hspdf poster 'f:A4' in.pdf outDir              # A2 page → 2x2 grid of A4
+hspdf poster 'f:A4, scale:2.0' in.pdf outDir   # scale to A0 → 4x4 grid of A4
+hspdf poster 'dim:15 10, margin:1, bgcol:DarkGray, border:on' in.pdf outDir -u cm
 ```
 
 ## Go API
@@ -33,8 +33,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

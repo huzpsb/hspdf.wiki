@@ -5,7 +5,7 @@ Scale pages: by factor, to a form size, or to explicit dimensions — optionally
 ## Command line
 
 ```
-pdfcpu2 resize [-p pageSelection] description inFile [outFile]
+hspdf resize [-p pageSelection] description inFile [outFile]
 ```
 
 `<description>` — comma-separated:
@@ -21,11 +21,11 @@ pdfcpu2 resize [-p pageSelection] description inFile [outFile]
 | `bgcol:` | (with `dim:`) background color for unused regions |
 
 ```sh
-pdfcpu2 resize 'scale:2' in.pdf out.pdf                # double page dimensions
-pdfcpu2 resize 'sc:.5' in.pdf out.pdf --pages 1-3      # shrink first 3 pages
-pdfcpu2 resize 'form:A4' in.pdf out.pdf                # to A4
-pdfcpu2 resize 'f:A4P, bgcol:#d0d0d0' in.pdf out.pdf   # A4 portrait + gray bg
-pdfcpu2 resize 'dim:40 0' in.pdf out.pdf -u cm         # 40 cm wide, keep ratio
+hspdf resize 'scale:2' in.pdf out.pdf                # double page dimensions
+hspdf resize 'sc:.5' in.pdf out.pdf --pages 1-3      # shrink first 3 pages
+hspdf resize 'form:A4' in.pdf out.pdf                # to A4
+hspdf resize 'f:A4P, bgcol:#d0d0d0' in.pdf out.pdf   # A4 portrait + gray bg
+hspdf resize 'dim:40 0' in.pdf out.pdf -u cm         # 40 cm wide, keep ratio
 ```
 
 ## Go API
@@ -38,9 +38,9 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/types"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/types"
 )
 
 func main() {

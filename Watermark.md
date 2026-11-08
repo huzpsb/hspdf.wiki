@@ -5,23 +5,23 @@ Apply text, image or PDF watermarks **underneath** page content — the first th
 ## Command line
 
 ```
-pdfcpu2 watermark add|update|remove [string|file] [description] inFile outFile --mode text|image|pdf
+hspdf watermark add|update|remove [string|file] [description] inFile outFile --mode text|image|pdf
 ```
 
 ### Three watermark kinds
 
 ```sh
 # 1) Text
-pdfcpu2 watermark add "DRAFT" "diag:1, scale:.8 rel, op:.25" in.pdf out.pdf --mode text
-pdfcpu2 watermark add --mode text -- 'Page %p of %P' 'scale:1.0 abs, pos:bc, rot:0' in.pdf out.pdf
+hspdf watermark add "DRAFT" "diag:1, scale:.8 rel, op:.25" in.pdf out.pdf --mode text
+hspdf watermark add --mode text -- 'Page %p of %P' 'scale:1.0 abs, pos:bc, rot:0' in.pdf out.pdf
 
 # 2) Image
-pdfcpu2 watermark add logo.png '' in.pdf out.pdf --mode image
+hspdf watermark add logo.png '' in.pdf out.pdf --mode image
 
 # 3) PDF
-pdfcpu2 watermark add 'watermark.pdf:3' '' in.pdf out.pdf --mode pdf     # one page onto all
-pdfcpu2 watermark add 'watermark.pdf' '' in.pdf out.pdf --mode pdf       # multiwatermark
-pdfcpu2 watermark add 'watermark.pdf:2:3' '' in.pdf out.pdf --mode pdf   # start src:2 at dest:3
+hspdf watermark add 'watermark.pdf:3' '' in.pdf out.pdf --mode pdf     # one page onto all
+hspdf watermark add 'watermark.pdf' '' in.pdf out.pdf --mode pdf       # multiwatermark
+hspdf watermark add 'watermark.pdf:2:3' '' in.pdf out.pdf --mode pdf   # start src:2 at dest:3
 ```
 
 ### Description string
@@ -31,8 +31,8 @@ Same grammar as [[Stamp]]: `font:`, `points:`, `pos:`, `off:`, `scale:`, `rot:`/
 ### update / remove
 
 ```sh
-pdfcpu2 watermark update "REVIEW" "diag:1, scale:.8 rel, op:.25" in.pdf out.pdf --mode text
-pdfcpu2 watermark remove in.pdf out.pdf
+hspdf watermark update "REVIEW" "diag:1, scale:.8 rel, op:.25" in.pdf out.pdf --mode text
+hspdf watermark remove in.pdf out.pdf
 ```
 
 ## Go API
@@ -43,8 +43,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

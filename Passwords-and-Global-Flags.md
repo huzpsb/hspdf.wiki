@@ -16,9 +16,9 @@
 Most PDFs are protected with a **user password** (open document) and/or an **owner password** (change permissions). Supply them via flags:
 
 ```sh
-pdfcpu2 validate --upw "secret" in.pdf
-pdfcpu2 decrypt --upw "secret" in.pdf out.pdf
-pdfcpu2 encrypt --opw "owner" --upw "user" in.pdf out.pdf
+hspdf validate --upw "secret" in.pdf
+hspdf decrypt --upw "secret" in.pdf out.pdf
+hspdf encrypt --opw "owner" --upw "user" in.pdf out.pdf
 ```
 
 ### Password files
@@ -26,7 +26,7 @@ pdfcpu2 encrypt --opw "owner" --upw "user" in.pdf out.pdf
 Every literal `--upw` / `--opw` flag has a `--upw-file` / `--opw-file` counterpart — for CI, containers and secret managers:
 
 ```sh
-pdfcpu2 decrypt --upw-file /run/secrets/upw in.pdf out.pdf
+hspdf decrypt --upw-file /run/secrets/upw in.pdf out.pdf
 ```
 
 Rules:
@@ -38,15 +38,15 @@ Rules:
 
 ## stdin / stdout with `-`
 
-Wherever a command documents "use `-` to read from stdin" or "write to stdout", `-` is the marker. This makes pdfcpu2 pipe-friendly:
+Wherever a command documents "use `-` to read from stdin" or "write to stdout", `-` is the marker. This makes hspdf pipe-friendly:
 
 ```sh
 # fetch from object storage, process, push back — no temp files
 aws s3 cp s3://bucket/report.pdf - \
-  | pdfcpu2 watermark add "DRAFT" "diag:1, op:.25" - - \
+  | hspdf watermark add "DRAFT" "diag:1, op:.25" - - \
   | aws s3 cp - s3://bucket/report-draft.pdf
 
-cat in.pdf | pdfcpu2 extract -m text - -
+cat in.pdf | hspdf extract -m text - -
 ```
 
 Notable exceptions: `ocr` requires real files (no stdin), and password files must be named files.

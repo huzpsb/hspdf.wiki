@@ -5,10 +5,10 @@ Remove password protection (user + owner password) and reset permissions, produc
 ## Command line
 
 ```sh
-pdfcpu2 decrypt --upw secret in.pdf out.pdf
-pdfcpu2 decrypt --opw owner in.pdf out.pdf
-pdfcpu2 decrypt --upw-file /run/secrets/upw in.pdf out.pdf   # password file
-cat onboarding.pdf | pdfcpu2 decrypt --upw "$UPW" - - > plain.pdf
+hspdf decrypt --upw secret in.pdf out.pdf
+hspdf decrypt --opw owner in.pdf out.pdf
+hspdf decrypt --upw-file /run/secrets/upw in.pdf out.pdf   # password file
+cat onboarding.pdf | hspdf decrypt --upw "$UPW" - - > plain.pdf
 ```
 
 Supply whichever password you have — an owner password also authenticates.
@@ -21,8 +21,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {
@@ -38,4 +38,4 @@ func main() {
 }
 ```
 
-One-off alternative without decrypting to disk: `pdfcpu2 optimize --rmenc in.pdf out.pdf` — see [[Optimize]].
+One-off alternative without decrypting to disk: `hspdf optimize --rmenc in.pdf out.pdf` — see [[Optimize]].

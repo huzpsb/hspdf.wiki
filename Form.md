@@ -7,26 +7,26 @@ Manage AcroForm PDF forms: list fields, lock/unlock/reset/remove, export data, f
 ### Discover
 
 ```sh
-pdfcpu2 form list in.pdf                  # fields with name and id
-pdfcpu2 form list --json in.pdf           # form export JSON (one entry per file)
+hspdf form list in.pdf                  # fields with name and id
+hspdf form list --json in.pdf           # form export JSON (one entry per file)
 ```
 
 ### Mutate
 
 ```sh
-pdfcpu2 form remove in.pdf middleName birthPlace   # by id or name (mixed ok)
-pdfcpu2 form lock in.pdf dateOfBirth               # make read-only
-pdfcpu2 form lock in.pdf                           # whole form read-only
-pdfcpu2 form unlock in.pdf                         # make writable again
-pdfcpu2 form reset in.pdf firstName lastName       # reset to defaults
+hspdf form remove in.pdf middleName birthPlace   # by id or name (mixed ok)
+hspdf form lock in.pdf dateOfBirth               # make read-only
+hspdf form lock in.pdf                           # whole form read-only
+hspdf form unlock in.pdf                         # make writable again
+hspdf form reset in.pdf firstName lastName       # reset to defaults
 ```
 
 ### Export → fill
 
 ```sh
-pdfcpu2 form export in.pdf                 # writes in.json
+hspdf form export in.pdf                 # writes in.json
 # edit values in in.json, optionally trim entries down to id/name + value
-pdfcpu2 form fill in.pdf in.json out.pdf
+hspdf form fill in.pdf in.json out.pdf
 ```
 
 Minimal fill JSON:
@@ -49,8 +49,8 @@ Minimal fill JSON:
 JSON array (one object per instance) or CSV (first row = field names/ids, one row per instance):
 
 ```sh
-pdfcpu2 form multifill in.pdf in.json outDir             # one PDF per instance
-pdfcpu2 form multifill -m merge in.pdf in.csv outDir     # single merged PDF
+hspdf form multifill in.pdf in.json outDir             # one PDF per instance
+hspdf form multifill -m merge in.pdf in.csv outDir     # single merged PDF
 ```
 
 Output modes: `single` (default, one file per instance) or `merge`.
@@ -63,8 +63,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

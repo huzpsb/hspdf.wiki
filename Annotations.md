@@ -7,9 +7,9 @@ List and remove page annotations — highlights, links, stamps, widgets, ink, re
 ### List
 
 ```sh
-pdfcpu2 annotations list in.pdf                 # all pages
-pdfcpu2 annotations list in.pdf --pages 1-2
-pdfcpu2 annotations list --json in.pdf          # JSON
+hspdf annotations list in.pdf                 # all pages
+hspdf annotations list in.pdf --pages 1-2
+hspdf annotations list --json in.pdf          # JSON
 ```
 
 Output identifies each annotation by **obj#** and **id** — the handles used for surgical removal.
@@ -17,12 +17,12 @@ Output identifies each annotation by **obj#** and **id** — the handles used fo
 ### Remove
 
 ```sh
-pdfcpu2 annotations remove in.pdf out.pdf              # remove all
-pdfcpu2 annotations remove in.pdf --pages 1-10         # first 10 pages
-pdfcpu2 annotations remove in.pdf 37 38                # by obj# (from list)
-pdfcpu2 annotations remove in.pdf out.pdf Widget       # by type
-pdfcpu2 annotations remove in.pdf Ink Widget --pages 3 # types + pages
-pdfcpu2 annotations remove in.pdf out.pdf Link 30 Text someId   # type + obj# + id
+hspdf annotations remove in.pdf out.pdf              # remove all
+hspdf annotations remove in.pdf --pages 1-10         # first 10 pages
+hspdf annotations remove in.pdf 37 38                # by obj# (from list)
+hspdf annotations remove in.pdf out.pdf Widget       # by type
+hspdf annotations remove in.pdf Ink Widget --pages 3 # types + pages
+hspdf annotations remove in.pdf out.pdf Link 30 Text someId   # type + obj# + id
 ```
 
 Annotation types: Text, Link, FreeText, Line, Square, Circle, Polygon, PolyLine, HighLight, Underline, Squiggly, StrikeOut, Stamp, Caret, Ink, Popup, FileAttachment, Sound, Movie, Widget, Screen, PrinterMark, TrapNet, Watermark, 3D, Redact.
@@ -30,7 +30,7 @@ Annotation types: Text, Link, FreeText, Line, Square, Circle, Polygon, PolyLine,
 **Redaction recipe** — remove link annotations before publishing:
 
 ```sh
-cat review.pdf | pdfcpu2 annotations remove - - Link > review-no-links.pdf
+cat review.pdf | hspdf annotations remove - - Link > review-no-links.pdf
 ```
 
 ## Go API
@@ -43,8 +43,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

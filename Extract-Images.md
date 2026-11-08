@@ -5,9 +5,9 @@ Export all images embedded in a PDF — re-encoded to PNG where useful, with sta
 ## Command line
 
 ```sh
-pdfcpu2 extract -m image in.pdf outDir
-pdfcpu2 extract -m image -p 1-3 in.pdf outDir     # selected pages only
-cat in.pdf | pdfcpu2 extract -m image - outDir
+hspdf extract -m image in.pdf outDir
+hspdf extract -m image -p 1-3 in.pdf outDir     # selected pages only
+cat in.pdf | hspdf extract -m image - outDir
 ```
 
 Filenames follow `<inBase>_<page>_<id>.<ext>`, e.g. `gallery_1_Im0.png`. Soft masks and image masks are handled.
@@ -20,8 +20,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

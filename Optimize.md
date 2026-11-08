@@ -5,7 +5,7 @@ Deduplicate and prune page resources — embedded fonts and images shared or unu
 ## Command line
 
 ```
-pdfcpu2 optimize inFile [outFile] [flags]
+hspdf optimize inFile [outFile] [flags]
 ```
 
 | Flag | Meaning |
@@ -15,9 +15,9 @@ pdfcpu2 optimize inFile [outFile] [flags]
 | `--rmsig` | remove signatures |
 
 ```sh
-pdfcpu2 optimize in.pdf out.pdf
-pdfcpu2 optimize --stats stats.csv in.pdf out.pdf
-cat master.pdf | pdfcpu2 optimize - - > optimized.pdf
+hspdf optimize in.pdf out.pdf
+hspdf optimize --stats stats.csv in.pdf out.pdf
+cat master.pdf | hspdf optimize - - > optimized.pdf
 ```
 
 ## Go API
@@ -28,8 +28,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

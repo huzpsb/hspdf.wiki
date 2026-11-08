@@ -7,7 +7,7 @@ List, extract and update images embedded in a PDF — including inline images.
 ### List
 
 ```sh
-pdfcpu2 images list in.pdf
+hspdf images list in.pdf
 ```
 
 Output: one line per image with page, obj#, id, type, dimensions, colorspace, size and filters:
@@ -20,9 +20,9 @@ Page Obj# Id   Type  Width Height ColorSpace  Size
 ### Extract
 
 ```sh
-pdfcpu2 images extract in.pdf .          # current dir
-pdfcpu2 images extract in.pdf ./images   # gallery_1_Im0.png, ...
-cat gallery.pdf | pdfcpu2 images extract - ./images
+hspdf images extract in.pdf .          # current dir
+hspdf images extract in.pdf ./images   # gallery_1_Im0.png, ...
+cat gallery.pdf | hspdf images extract - ./images
 ```
 
 ### Update
@@ -30,10 +30,10 @@ cat gallery.pdf | pdfcpu2 images extract - ./images
 Replace an embedded image, keeping placement — by object number, by page + id, or auto-detected:
 
 ```sh
-pdfcpu2 images update in.pdf new.png                 # auto (single image)
-pdfcpu2 images update in.pdf new.png out.pdf 3       # by obj#
-pdfcpu2 images update in.pdf logo.jpg out.pdf 1 Im0  # by page + id
-cat gallery.pdf | pdfcpu2 images update - logo.jpg - 1 Im0 > updated.pdf
+hspdf images update in.pdf new.png                 # auto (single image)
+hspdf images update in.pdf new.png out.pdf 3       # by obj#
+hspdf images update in.pdf logo.jpg out.pdf 1 Im0  # by page + id
+cat gallery.pdf | hspdf images update - logo.jpg - 1 Im0 > updated.pdf
 ```
 
 ## Go API
@@ -46,8 +46,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

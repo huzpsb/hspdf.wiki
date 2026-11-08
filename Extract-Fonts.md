@@ -5,8 +5,8 @@ Export embedded font files from a PDF. Currently supported font type: **TrueType
 ## Command line
 
 ```sh
-pdfcpu2 extract -m font in.pdf outDir
-pdfcpu2 extract -m font -p 1-5 in.pdf outDir
+hspdf extract -m font in.pdf outDir
+hspdf extract -m font -p 1-5 in.pdf outDir
 ```
 
 Each extracted font lands in `outDir` as `<inBase>_page_<n>.ttf` (deduplicated across pages).
@@ -21,8 +21,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {
@@ -46,4 +46,4 @@ func main() {
 }
 ```
 
-Install extracted fonts for reuse in stamps: `pdfcpu2 fonts install <file>` — see [[Fonts]].
+Install extracted fonts for reuse in stamps: `hspdf fonts install <file>` — see [[Fonts]].

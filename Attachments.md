@@ -5,19 +5,19 @@ Manage embedded file attachments — the documents ride along inside the PDF.
 ## Command line
 
 ```sh
-pdfcpu2 attachments list in.pdf
-pdfcpu2 attachments add in.pdf data.xlsx                       # add
-pdfcpu2 attachments add in.pdf "song.mp3, audio" "film.mkv, video"   # with descriptions
-pdfcpu2 attachments extract in.pdf outDir                      # extract all
-pdfcpu2 attachments remove in.pdf                              # remove all
-pdfcpu2 attachments remove in.pdf data.xlsx                    # remove specific
+hspdf attachments list in.pdf
+hspdf attachments add in.pdf data.xlsx                       # add
+hspdf attachments add in.pdf "song.mp3, audio" "film.mkv, video"   # with descriptions
+hspdf attachments extract in.pdf outDir                      # extract all
+hspdf attachments remove in.pdf                              # remove all
+hspdf attachments remove in.pdf data.xlsx                    # remove specific
 ```
 
 Pipeline:
 
 ```sh
-cat report.pdf | pdfcpu2 attachments add - source.xlsx > report-with-source.pdf
-cat report.pdf | pdfcpu2 attachments extract - ./attachments
+cat report.pdf | hspdf attachments add - source.xlsx > report-with-source.pdf
+cat report.pdf | hspdf attachments extract - ./attachments
 ```
 
 ## Go API
@@ -29,8 +29,8 @@ import (
 	"context"
 	"os"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

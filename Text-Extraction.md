@@ -1,13 +1,13 @@
 # Text Extraction
 
-Extract plain text from PDFs with `extract -m text` — the fork's flagship feature, new in pdfcpu2. Output behavior is aligned with **Apache PDFBox's default extractor**, tuned via differential testing against PDFBox over a corpus of **1200+ real-world Chinese PDFs spanning different eras** — from decades-old generators to modern ones.
+Extract plain text from PDFs with `extract -m text` — the fork's flagship feature, new in hspdf. Output behavior is aligned with **Apache PDFBox's default extractor**, tuned via differential testing against PDFBox over a corpus of **1200+ real-world Chinese PDFs spanning different eras** — from decades-old generators to modern ones.
 
 Works on digital PDFs directly, and on scanned PDFs after running [[OCR]].
 
 ## Command line
 
 ```
-pdfcpu2 extract -m text inFile outFile|-
+hspdf extract -m text inFile outFile|-
 ```
 
 | Arg | Meaning |
@@ -20,16 +20,16 @@ Examples:
 
 ```sh
 # Whole document to a file
-pdfcpu2 extract -m text in.pdf out.txt
+hspdf extract -m text in.pdf out.txt
 
 # Whole document to stdout
-pdfcpu2 extract -m text in.pdf -
+hspdf extract -m text in.pdf -
 
 # Pages 1-3 to stdout
-pdfcpu2 extract -m text -p 1-3 in.pdf -
+hspdf extract -m text -p 1-3 in.pdf -
 
 # From stdin to stdout
-cat in.pdf | pdfcpu2 extract -m text - -
+cat in.pdf | hspdf extract -m text - -
 ```
 
 ## Go API
@@ -44,8 +44,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {
@@ -128,8 +128,8 @@ s, err := api.ExtractTextString(ctx, f, nil, opts, conf)
 Scanned pages contain images, not text. Run [[OCR]] first to embed an invisible text layer, then extract:
 
 ```sh
-pdfcpu2 ocr scan.pdf scan_ocr.pdf
-pdfcpu2 extract -m text scan_ocr.pdf -
+hspdf ocr scan.pdf scan_ocr.pdf
+hspdf extract -m text scan_ocr.pdf -
 ```
 
 ## Quality assurance

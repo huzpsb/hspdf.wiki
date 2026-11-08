@@ -5,9 +5,9 @@ Export the **raw page content streams** of a PDF — the drawing operators (`Tj`
 ## Command line
 
 ```sh
-pdfcpu2 extract -m content in.pdf outDir
-pdfcpu2 extract -m content -p 2 in.pdf outDir
-cat in.pdf | pdfcpu2 extract -m content - outDir
+hspdf extract -m content in.pdf outDir
+hspdf extract -m content -p 2 in.pdf outDir
+cat in.pdf | hspdf extract -m content - outDir
 ```
 
 Writes `outDir/<inBase>_content_<page>.txt`.
@@ -22,8 +22,8 @@ import (
 	"io"
 	"os"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

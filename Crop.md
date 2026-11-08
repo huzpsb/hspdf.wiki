@@ -5,7 +5,7 @@ Set the **crop box** for selected pages — the region visible on screen and in 
 ## Command line
 
 ```
-pdfcpu2 crop [-p pageSelection] description inFile [outFile]
+hspdf crop [-p pageSelection] description inFile [outFile]
 ```
 
 `description` — a crop box definition, absolute in user space or relative to the media box:
@@ -23,9 +23,9 @@ pdfcpu2 crop [-p pageSelection] description inFile [outFile]
 | `pos:br, off:-5 -5, dim: .5 .5 rel` | anchored + offset |
 
 ```sh
-pdfcpu2 crop '[0 0 500 500]' in.pdf out.pdf    # absolute 500x500 region
-pdfcpu2 crop '20' in.pdf -u mm                 # 20 mm margin on all sides
-pdfcpu2 crop '10' in.pdf out.pdf -p 2-         # crop pages 2.. only
+hspdf crop '[0 0 500 500]' in.pdf out.pdf    # absolute 500x500 region
+hspdf crop '20' in.pdf -u mm                 # 20 mm margin on all sides
+hspdf crop '10' in.pdf out.pdf -p 2-         # crop pages 2.. only
 ```
 
 ## Go API
@@ -36,9 +36,9 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/types"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/types"
 )
 
 func main() {

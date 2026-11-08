@@ -1,10 +1,10 @@
-# pdfcpu2
+# hspdf
 
-**pdfcpu2** is a modernized fork of [pdfcpu](https://github.com/pdfcpu/pdfcpu) — a PDF processing library and command-line tool written in pure Go. It adds a set of quality-of-life features designed for AI-era workflows, most notably **offline OCR** and **PDFBox-grade text extraction**, on top of the complete upstream command set.
+**hspdf** is a fork of [pdfcpu](https://github.com/pdfcpu/pdfcpu) — a PDF processing library and command-line tool written in pure Go — with additional features designed for AI-era workflows, most notably **offline OCR** and **PDFBox-grade text extraction**, on top of the complete upstream command set.
 
 > One static binary. No Python, no cgo, no external services, no API keys. Works offline on Windows, Linux and macOS.
 
-## Why pdfcpu2
+## Why hspdf
 
 | | |
 | --- | --- |
@@ -23,11 +23,11 @@
 ```sh
 # Build (or grab a release)
 go mod vendor
-go build ./cmd/pdfcpu2
+go build ./cmd/hspdf
 
 # Make a scanned PDF searchable, then dump its text
-pdfcpu2 ocr scan.pdf scan_ocr.pdf
-pdfcpu2 extract -m text scan_ocr.pdf out.txt
+hspdf ocr scan.pdf scan_ocr.pdf
+hspdf extract -m text scan_ocr.pdf out.txt
 ```
 
 The same pipeline as Go code:
@@ -38,8 +38,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {
@@ -57,7 +57,7 @@ func main() {
 
 ## OCR quality
 
-pdfcpu2 ships the **PP-OCRv6 tiny** detection + recognition models. On PaddlePaddle's published benchmark (see [model card](https://www.modelscope.cn/models/PaddlePaddle/PP-OCRv6_small_rec_onnx)), dedicated PP-OCR models outscore every tested general-purpose VLM:
+hspdf ships the **PP-OCRv6 tiny** detection + recognition models. On PaddlePaddle's published benchmark (see [model card](https://www.modelscope.cn/models/PaddlePaddle/PP-OCRv6_small_rec_onnx)), dedicated PP-OCR models outscore every tested general-purpose VLM:
 
 | Model | Text detection | Text recognition |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ See [[OCR]] for details.
 | Page rendering / rasterization | `render` | Available — [[Render]] |
 | Content freezing (image-only pages) | `solidify` | Available — [[Solidify]] |
 | Glyph obfuscation (anti text extraction) | `obfuscate` | Available — [[Obfuscate]] |
-| Local web app (WebAssembly, files never leave the device) | <https://huzpsb.github.io/pdfcpu2/> | Available — [[Web UI]] |
+| Local web app (WebAssembly, files never leave the device) | <https://huzpsb.github.io/hspdf/> | Available — [[Web UI]] |
 
 Everything else — validation, optimization, encryption, page assembly, stamps, forms, signatures, … — is inherited from upstream pdfcpu and fully documented in this wiki, command by command, with both CLI usage and Go code. See the sidebar.
 
@@ -104,7 +104,7 @@ Everything else — validation, optimization, encryption, page assembly, stamps,
 
 ## Relationship with upstream
 
-pdfcpu2 is a hard fork of [pdfcpu](https://github.com/pdfcpu/pdfcpu) (Apache 2.0). It is maintained independently and does not track upstream releases on a guaranteed schedule. Upstream features, behavior and API conventions remain compatible; new code follows the upstream layering (`model` → `pkg/pdfcpu` → `pkg/api` → `pkg/cli`). For background on general PDF processing concepts, the [upstream documentation](https://pdfcpu.io) is an excellent companion.
+hspdf is a hard fork of [pdfcpu](https://github.com/pdfcpu/pdfcpu) (Apache 2.0). It is maintained independently and does not track upstream releases on a guaranteed schedule. Upstream features, behavior and API conventions remain compatible; new code follows the upstream layering (`model` → `pkg/pdfcpu` → `pkg/api` → `pkg/cli`). For background on general PDF processing concepts, the [upstream documentation](https://pdfcpu.io) is an excellent companion.
 
 ## License
 

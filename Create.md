@@ -5,7 +5,7 @@ Create page content — text, images, boxes, tables, forms — from a **JSON des
 ## Command line
 
 ```
-pdfcpu2 create inFileJSON [ inFile ] outFile
+hspdf create inFileJSON [ inFile ] outFile
 ```
 
 - `inFileJSON` — the content description
@@ -21,7 +21,7 @@ Minimal example (`hello.json`):
       "content": {
         "text": [
           {
-            "value": "Hello pdfcpu2 user!",
+            "value": "Hello hspdf user!",
             "anchor": "center",
             "font": { "name": "Helvetica", "size": 12 }
           }
@@ -33,9 +33,9 @@ Minimal example (`hello.json`):
 ```
 
 ```sh
-pdfcpu2 create hello.json out.pdf
-pdfcpu2 create invoice.json template.pdf invoice_out.pdf   # overlay onto template
-cat template.pdf | pdfcpu2 create overlay.json - - > out.pdf
+hspdf create hello.json out.pdf
+hspdf create invoice.json template.pdf invoice_out.pdf   # overlay onto template
+cat template.pdf | hspdf create overlay.json - - > out.pdf
 ```
 
 More examples live in the repository under `pkg/testdata/json/` and `pkg/samples/create/` — including boxes, tables, headers/footers, watermarked backgrounds and complete forms.
@@ -60,8 +60,8 @@ import (
 	"context"
 	"os"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

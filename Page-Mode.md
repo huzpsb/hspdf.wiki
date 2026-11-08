@@ -16,10 +16,10 @@ Values:
 ## Command line
 
 ```sh
-pdfcpu2 pagemode list in.pdf
-pdfcpu2 pagemode set in.pdf UseOutlines
-pdfcpu2 pagemode reset in.pdf
-cat ebook.pdf | pdfcpu2 pagemode set - UseOutlines - > ebook-outlines.pdf
+hspdf pagemode list in.pdf
+hspdf pagemode set in.pdf UseOutlines
+hspdf pagemode reset in.pdf
+cat ebook.pdf | hspdf pagemode set - UseOutlines - > ebook-outlines.pdf
 ```
 
 ## Go API
@@ -30,8 +30,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

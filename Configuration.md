@@ -1,6 +1,6 @@
 # Configuration
 
-pdfcpu2 obtains settings and resources (config file, user fonts, trusted certificates) from a **configuration root**. Three modes exist:
+hspdf obtains settings and resources (config file, user fonts, trusted certificates) from a **configuration root**. Three modes exist:
 
 | Mode | Selected by | Behavior |
 | --- | --- | --- |
@@ -13,23 +13,23 @@ Config-root selection order: `--conf PATH` → `PDFCPU_CONFIG_ROOT` → OS defau
 ## Command line
 
 ```sh
-pdfcpu2 config init                 # create missing resources at default root
-pdfcpu2 config list                 # print the stored configuration
-pdfcpu2 config inspect              # report mode, paths, policy (no writes)
-pdfcpu2 config inspect --json       # machine readable
-pdfcpu2 config validate             # validate schema and values
-pdfcpu2 config reset                # replace with built-in defaults
+hspdf config init                 # create missing resources at default root
+hspdf config list                 # print the stored configuration
+hspdf config inspect              # report mode, paths, policy (no writes)
+hspdf config inspect --json       # machine readable
+hspdf config validate             # validate schema and values
+hspdf config reset                # replace with built-in defaults
 ```
 
 Typical workflows:
 
 ```sh
 # Service / container with a managed config root
-pdfcpu2 --conf /srv/app-config config init
-pdfcpu2 --conf /srv/app-config validate document.pdf
+hspdf --conf /srv/app-config config init
+hspdf --conf /srv/app-config validate document.pdf
 
 # Immutable container, zero file-system access
-pdfcpu2 --conf disable validate document.pdf
+hspdf --conf disable validate document.pdf
 ```
 
 ## config.yml highlights
@@ -49,7 +49,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/api"
 )
 
 func main() {
@@ -69,4 +69,4 @@ func main() {
 }
 ```
 
-`model.NewDefaultConfiguration()` (see [[Go API]]) bypasses the config root entirely and gives you built-in defaults in memory — the quickest way to use pdfcpu2 as a library.
+`model.NewDefaultConfiguration()` (see [[Go API]]) bypasses the config root entirely and gives you built-in defaults in memory — the quickest way to use hspdf as a library.

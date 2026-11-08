@@ -8,13 +8,13 @@ Password-protect a PDF with user and/or owner password. Default: **AES-256** (PD
 ## Command line
 
 ```
-pdfcpu2 encrypt [--mode rc4|aes] [--key 40|128|256] [--perm none|print|all] inFile [outFile]
+hspdf encrypt [--mode rc4|aes] [--key 40|128|256] [--perm none|print|all] inFile [outFile]
 ```
 
 ```sh
-pdfcpu2 encrypt --opw owner --upw user in.pdf out.pdf        # AES-256
-pdfcpu2 encrypt -m rc4 -k 128 --opw owner in.pdf out.pdf     # legacy RC4-128
-pdfcpu2 encrypt --opw "$OPW" - - < in.pdf > out.pdf          # pipeline
+hspdf encrypt --opw owner --upw user in.pdf out.pdf        # AES-256
+hspdf encrypt -m rc4 -k 128 --opw owner in.pdf out.pdf     # legacy RC4-128
+hspdf encrypt --opw "$OPW" - - < in.pdf > out.pdf          # pipeline
 ```
 
 Permissions at encryption time via `--perm`: `none` (default), `print`, `all` â€” or an explicit bit pattern, see [[Permissions]].
@@ -22,7 +22,7 @@ Permissions at encryption time via `--perm`: `none` (default), `print`, `all` â€
 Password files for CI/secrets:
 
 ```sh
-pdfcpu2 encrypt --opw-file /run/secrets/opw --upw-file /run/secrets/upw in.pdf out.pdf
+hspdf encrypt --opw-file /run/secrets/opw --upw-file /run/secrets/upw in.pdf out.pdf
 ```
 
 ## Go API
@@ -33,8 +33,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {
@@ -54,4 +54,4 @@ func main() {
 }
 ```
 
-Related: [[Decrypt]], [[Change Password]], [[Permissions]].
+Related: [[Decrypt]], [[Change Password]], [[Permissions]], [[Timestamp]].

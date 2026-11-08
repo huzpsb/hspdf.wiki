@@ -5,8 +5,8 @@ Manage **user access permissions** of protected PDFs: printing, modifying, extra
 ## Command line
 
 ```sh
-pdfcpu2 permissions list in.pdf
-pdfcpu2 permissions set --opw owner --perm print in.pdf out.pdf
+hspdf permissions list in.pdf
+hspdf permissions set --opw owner --perm print in.pdf out.pdf
 ```
 
 Permission modes:
@@ -42,8 +42,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

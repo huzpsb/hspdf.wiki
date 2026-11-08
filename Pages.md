@@ -7,10 +7,10 @@ Insert blank pages and remove pages.
 ### Insert
 
 ```
-pdfcpu2 pages insert [-p pageSelection] ['description'] inFile [outFile]
+hspdf pages insert [-p pageSelection] ['description'] inFile [outFile]
 ```
 
-Inserts one blank page **before** each selected page (mode `before`, default) or after (`-m after` — see `pdfcpu2 pages insert -h`). Without `-p`, one page is inserted before every existing page.
+Inserts one blank page **before** each selected page (mode `before`, default) or after (`-m after` — see `hspdf pages insert -h`). Without `-p`, one page is inserted before every existing page.
 
 `<description>` — defaults `"dim:595 842, f:A4"`:
 
@@ -18,20 +18,20 @@ Inserts one blank page **before** each selected page (mode `before`, default) or
 - `f:` — form/paper size, `L`/`P` enforce orientation (see [[Paper]])
 
 ```sh
-pdfcpu2 pages insert in.pdf                       # blank page before every page
-pdfcpu2 pages insert 'f:A5L' in.pdf --pages 3     # blank A5 landscape before page 3
-pdfcpu2 pages insert 'dim: 10 5' in.pdf -u cm     # 10x5 cm separator pages
+hspdf pages insert in.pdf                       # blank page before every page
+hspdf pages insert 'f:A5L' in.pdf --pages 3     # blank A5 landscape before page 3
+hspdf pages insert 'dim: 10 5' in.pdf -u cm     # 10x5 cm separator pages
 ```
 
 ### Remove
 
 ```
-pdfcpu2 pages remove -p pageSelection inFile [outFile]
+hspdf pages remove -p pageSelection inFile [outFile]
 ```
 
 ```sh
-pdfcpu2 pages remove in.pdf out.pdf -p odd       # remove all odd pages
-pdfcpu2 pages remove in.pdf out.pdf -p 2,5-      # remove page 2 and everything from 5
+hspdf pages remove in.pdf out.pdf -p odd       # remove all odd pages
+hspdf pages remove in.pdf out.pdf -p 2,5-      # remove page 2 and everything from 5
 ```
 
 ## Go API
@@ -42,9 +42,9 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

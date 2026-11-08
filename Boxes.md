@@ -13,9 +13,9 @@ Manage the five **page boundaries** (boxes): media, crop, trim, bleed and art. `
 ## Command line
 
 ```
-pdfcpu2 boxes list [boxTypes] inFile
-pdfcpu2 boxes add 'crop:[10 10 200 200], trim:5, bleed:trim' inFile [outFile]
-pdfcpu2 boxes remove 't,b' inFile [outFile]
+hspdf boxes list [boxTypes] inFile
+hspdf boxes add 'crop:[10 10 200 200], trim:5, bleed:trim' inFile [outFile]
+hspdf boxes remove 't,b' inFile [outFile]
 ```
 
 `<description>` is a sequence of box definitions and assignments:
@@ -31,11 +31,11 @@ m(edia): {box}
 `{box}` uses the same syntax as [[Crop]] (absolute rect, margins, percentages, anchored `pos/dim/off` forms).
 
 ```sh
-pdfcpu2 boxes list in.pdf
-pdfcpu2 boxes list 'bleed,trim' in.pdf
-pdfcpu2 boxes add 'trim:5, bleed:10' in.pdf out.pdf     # 5pt trim margin, 10pt bleed
-pdfcpu2 boxes add 'crop:[10 10 200 200], trim:5, bleed:trim' in.pdf out.pdf
-pdfcpu2 boxes remove 't,b' in.pdf out.pdf
+hspdf boxes list in.pdf
+hspdf boxes list 'bleed,trim' in.pdf
+hspdf boxes add 'trim:5, bleed:10' in.pdf out.pdf     # 5pt trim margin, 10pt bleed
+hspdf boxes add 'crop:[10 10 200 200], trim:5, bleed:trim' in.pdf out.pdf
+hspdf boxes remove 't,b' in.pdf out.pdf
 ```
 
 ## Go API
@@ -47,9 +47,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/types"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/types"
 )
 
 func main() {

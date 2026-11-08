@@ -5,17 +5,17 @@ Manage the document's keyword list (part of the info dictionary / metadata).
 ## Command line
 
 ```sh
-pdfcpu2 keywords list in.pdf
-pdfcpu2 keywords add in.pdf music "virtual instruments"    # one or more
-pdfcpu2 keywords add in.pdf out.pdf music                   # with outFile
-pdfcpu2 keywords remove in.pdf                              # remove all
-pdfcpu2 keywords remove in.pdf out.pdf campaign-2026        # specific
+hspdf keywords list in.pdf
+hspdf keywords add in.pdf music "virtual instruments"    # one or more
+hspdf keywords add in.pdf out.pdf music                   # with outFile
+hspdf keywords remove in.pdf                              # remove all
+hspdf keywords remove in.pdf out.pdf campaign-2026        # specific
 ```
 
 Pipeline:
 
 ```sh
-cat brochure.pdf | pdfcpu2 keywords add - - approved campaign-2026 > brochure-tagged.pdf
+cat brochure.pdf | hspdf keywords add - - approved campaign-2026 > brochure-tagged.pdf
 ```
 
 ## Go API
@@ -26,8 +26,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

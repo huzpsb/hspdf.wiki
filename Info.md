@@ -5,7 +5,7 @@ Print metadata about PDF files: page count, page sizes, version, encryption, tag
 ## Command line
 
 ```
-pdfcpu2 info [--fonts] [-j|--json] inFile...
+hspdf info [--fonts] [-j|--json] inFile...
 ```
 
 | Flag | Meaning |
@@ -16,9 +16,9 @@ pdfcpu2 info [--fonts] [-j|--json] inFile...
 | `-u, --unit` | display unit for dimensions: `po(ints)\|in(ches)\|cm\|mm` |
 
 ```sh
-pdfcpu2 info in.pdf
-pdfcpu2 info --fonts in.pdf
-pdfcpu2 info --json in.pdf | jq '.infos[] | {source, pageCount}'
+hspdf info in.pdf
+hspdf info --fonts in.pdf
+hspdf info --json in.pdf | jq '.infos[] | {source, pageCount}'
 ```
 
 ## Go API
@@ -31,8 +31,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

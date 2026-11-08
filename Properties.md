@@ -5,17 +5,17 @@ Manage custom document properties (key/value entries of the info dictionary).
 ## Command line
 
 ```sh
-pdfcpu2 properties list in.pdf
-pdfcpu2 properties add in.pdf 'key = value'                  # one
-pdfcpu2 properties add in.pdf 'key1 = val1' 'key2 = val2'    # several
-pdfcpu2 properties remove in.pdf                             # remove all
-pdfcpu2 properties remove in.pdf Subject                     # by name
+hspdf properties list in.pdf
+hspdf properties add in.pdf 'key = value'                  # one
+hspdf properties add in.pdf 'key1 = val1' 'key2 = val2'    # several
+hspdf properties remove in.pdf                             # remove all
+hspdf properties remove in.pdf Subject                     # by name
 ```
 
 Pipeline:
 
 ```sh
-cat brochure.pdf | pdfcpu2 properties add - - 'Subject = Product Launch' > described.pdf
+cat brochure.pdf | hspdf properties add - - 'Subject = Product Launch' > described.pdf
 ```
 
 ## Go API
@@ -26,8 +26,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

@@ -5,7 +5,7 @@ Impose pages onto larger sheets for folding and binding — booklets, zines, per
 ## Command line
 
 ```
-pdfcpu2 booklet [description] outFile n inFile | imageFiles...
+hspdf booklet [description] outFile n inFile | imageFiles...
 ```
 
 `n` selects the booklet style — pages per sheet side:
@@ -29,11 +29,11 @@ pdfcpu2 booklet [description] outFile n inFile | imageFiles...
 | `margin:` (+`bgcol:`) | content margin, sheet background |
 
 ```sh
-pdfcpu2 booklet 'formsize:Letter' out.pdf 2 in.pdf
-pdfcpu2 booklet 'formsize:Ledger' out.pdf 4 in.pdf
-pdfcpu2 booklet 'formsize:A3, binding:short' out.pdf 4 in.pdf
-pdfcpu2 booklet 'formsize:A4, multifolio:on' hardback.pdf 2 in.pdf
-pdfcpu2 booklet 'formsize:A4, btype:perfectbound' out.pdf 2 in.pdf
+hspdf booklet 'formsize:Letter' out.pdf 2 in.pdf
+hspdf booklet 'formsize:Ledger' out.pdf 4 in.pdf
+hspdf booklet 'formsize:A3, binding:short' out.pdf 4 in.pdf
+hspdf booklet 'formsize:A4, multifolio:on' hardback.pdf 2 in.pdf
+hspdf booklet 'formsize:A4, btype:perfectbound' out.pdf 2 in.pdf
 ```
 
 Assembly instructions per booklet type: <https://pdfcpu.io/generate/booklet>
@@ -46,8 +46,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

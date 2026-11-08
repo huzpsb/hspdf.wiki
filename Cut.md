@@ -5,7 +5,7 @@ Fine-grained custom page cutting: apply any number of horizontal and vertical cu
 ## Command line
 
 ```
-pdfcpu2 cut [-p pageSelection] description inFile outDir [outFile]
+hspdf cut [-p pageSelection] description inFile outDir [outFile]
 ```
 
 `<description>` — comma-separated:
@@ -19,11 +19,11 @@ pdfcpu2 cut [-p pageSelection] description inFile outDir [outFile]
 | `border:` | draw content region border (with margin) |
 
 ```sh
-pdfcpu2 cut 'hor:.25' in.pdf outDir                     # 2 pages
-pdfcpu2 cut 'hor:.25, vert:.75' in.pdf outDir           # one H + one V cut
-pdfcpu2 cut 'hor:.33 .66' in.pdf outDir                 # == ndown 3
-pdfcpu2 cut 'hor:.5, ver:.5' in.pdf outDir              # == ndown 4
-cat poster.pdf | pdfcpu2 cut 'hor:.5, ver:.5' - /work/tiles
+hspdf cut 'hor:.25' in.pdf outDir                     # 2 pages
+hspdf cut 'hor:.25, vert:.75' in.pdf outDir           # one H + one V cut
+hspdf cut 'hor:.33 .66' in.pdf outDir                 # == ndown 3
+hspdf cut 'hor:.5, ver:.5' in.pdf outDir              # == ndown 4
+cat poster.pdf | hspdf cut 'hor:.5, ver:.5' - /work/tiles
 ```
 
 ## Go API
@@ -34,8 +34,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

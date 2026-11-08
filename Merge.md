@@ -5,7 +5,7 @@ Concatenate PDFs. Three modes: `create` (default), `append` to an existing file,
 ## Command line
 
 ```
-pdfcpu2 merge outFile inFile... [flags]
+hspdf merge outFile inFile... [flags]
 ```
 
 | Flag | Meaning |
@@ -19,16 +19,16 @@ pdfcpu2 merge outFile inFile... [flags]
 | `--rmsig` | remove signatures |
 
 ```sh
-pdfcpu2 merge out.pdf a.pdf b.pdf c.pdf
-pdfcpu2 merge -s out.pdf quarterly/*.pdf        # sorted glob
-pdfcpu2 merge -m append out.pdf new.pdf         # append to existing out.pdf
-pdfcpu2 merge -m zip zipped.pdf odd.pdf even.pdf  # interleave two scans
+hspdf merge out.pdf a.pdf b.pdf c.pdf
+hspdf merge -s out.pdf quarterly/*.pdf        # sorted glob
+hspdf merge -m append out.pdf new.pdf         # append to existing out.pdf
+hspdf merge -m zip zipped.pdf odd.pdf even.pdf  # interleave two scans
 ```
 
 stdin works for the first inFile in create mode:
 
 ```sh
-cat cover.pdf | pdfcpu2 merge - - chapter1.pdf chapter2.pdf > book.pdf
+cat cover.pdf | hspdf merge - - chapter1.pdf chapter2.pdf > book.pdf
 ```
 
 ## Go API
@@ -39,8 +39,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

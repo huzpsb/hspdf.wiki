@@ -5,22 +5,22 @@ Rotate the two PDF passwords in place: `changeupw` (user password, a.k.a. "open 
 ## Command line
 
 ```
-pdfcpu2 changeupw inFile upwOld upwNew [outFile]
-pdfcpu2 changeopw inFile opwOld opwNew [outFile]
+hspdf changeupw inFile upwOld upwNew [outFile]
+hspdf changeopw inFile opwOld opwNew [outFile]
 ```
 
 ```sh
-pdfcpu2 changeupw in.pdf oldSecret newSecret out.pdf
-pdfcpu2 changeopw in.pdf oldOwner newOwner out.pdf
+hspdf changeupw in.pdf oldSecret newSecret out.pdf
+hspdf changeopw in.pdf oldOwner newOwner out.pdf
 
 # with the *other* password supplied for authentication:
-pdfcpu2 changeopw in.pdf --upw "$UPW" "$OLD_OPW" "$NEW_OPW" out.pdf
+hspdf changeopw in.pdf --upw "$UPW" "$OLD_OPW" "$NEW_OPW" out.pdf
 ```
 
 File-based variant for CI/containers (both files required together; omit positional passwords):
 
 ```sh
-pdfcpu2 changeopw in.pdf \
+hspdf changeopw in.pdf \
   --upw-file /run/secrets/upw \
   --opwold-file /run/secrets/old-password \
   --opwnew-file /run/secrets/new-password out.pdf
@@ -36,8 +36,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

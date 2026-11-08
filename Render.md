@@ -3,16 +3,16 @@
 `render` rasterizes PDF pages to image files — PNG or JPEG, at any DPI, from the same single binary. It powers PDF→thumbnail, PDF→image and PDF→OCR pipelines without poppler, mupdf or ImageMagick.
 
 ```sh
-pdfcpu2 render in.pdf ./pages                # all pages, PNG @ 150 dpi
-pdfcpu2 render -m jpg -q 90 --dpi 300 in.pdf ./pages
-pdfcpu2 render -p 1-10 in.pdf ./pages
-cat in.pdf | pdfcpu2 render - ./pages        # stdin
+hspdf render in.pdf ./pages                # all pages, PNG @ 150 dpi
+hspdf render -m jpg -q 90 --dpi 300 in.pdf ./pages
+hspdf render -p 1-10 in.pdf ./pages
+cat in.pdf | hspdf render - ./pages        # stdin
 ```
 
 ## Command line
 
 ```
-pdfcpu2 render [-p pageSelection] [--dpi n] [-m png|jpg] [--quality n] inFile outDir
+hspdf render [-p pageSelection] [--dpi n] [-m png|jpg] [--quality n] inFile outDir
 ```
 
 | Arg | Meaning |
@@ -37,9 +37,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
-	"github.com/huzpsb/pdfcpu2/pkg/render"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/render"
 )
 
 func main() {

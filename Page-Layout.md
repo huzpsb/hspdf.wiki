@@ -16,10 +16,10 @@ Values:
 ## Command line
 
 ```sh
-pdfcpu2 pagelayout list in.pdf
-pdfcpu2 pagelayout set in.pdf TwoPageLeft
-pdfcpu2 pagelayout reset in.pdf
-cat ebook.pdf | pdfcpu2 pagelayout set - TwoPageLeft - > ebook-spreads.pdf
+hspdf pagelayout list in.pdf
+hspdf pagelayout set in.pdf TwoPageLeft
+hspdf pagelayout reset in.pdf
+cat ebook.pdf | hspdf pagelayout set - TwoPageLeft - > ebook-spreads.pdf
 ```
 
 ## Go API
@@ -30,8 +30,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

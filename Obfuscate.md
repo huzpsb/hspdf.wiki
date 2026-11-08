@@ -5,15 +5,15 @@
 It is the vector-text counterpart of [[Solidify]]: no rasterization, no file growth, same visual output.
 
 ```sh
-pdfcpu2 obfuscate in.pdf out.pdf
-pdfcpu2 obfuscate in.pdf                   # overwrite in place (staged, atomic — no --force)
-cat in.pdf | pdfcpu2 obfuscate - - > out.pdf
+hspdf obfuscate in.pdf out.pdf
+hspdf obfuscate in.pdf                   # overwrite in place (staged, atomic — no --force)
+cat in.pdf | hspdf obfuscate - - > out.pdf
 ```
 
 ## Command line
 
 ```
-pdfcpu2 obfuscate inFile [outFile]
+hspdf obfuscate inFile [outFile]
 ```
 
 | Arg | Meaning |
@@ -29,14 +29,14 @@ There are no mode flags: obfuscation is deterministic — the same input always 
 - **`cmap` table of embedded CID font programs** (`FontFile2`, OpenType `FontFile3`) — overwritten with deterministic garbage; table offsets, lengths, checksums and all other tables are left intact.
 - **`ToUnicode` CMap streams** of embedded CID fonts — replaced with garbage of the same length.
 
-Result for such fonts: `pdfcpu2 extract -m text`, PDFBox, `pdftotext`, copy & paste in viewers — all lose the code → Unicode mapping. `pdfcpu2 render` output is pixel-identical.
+Result for such fonts: `hspdf extract -m text`, PDFBox, `pdftotext`, copy & paste in viewers — all lose the code → Unicode mapping. `hspdf render` output is pixel-identical.
 
 ## What is skipped and why
 
 Rendering of some fonts *does* depend on the mappings that extraction uses. Obfuscating them would change the visible output, so they are skipped and reported in the summary line:
 
-- **Simple fonts** (plain TrueType/Type1 Latin text) — viewers resolve their glyphs through the font's `Encoding` **and** the font program's `cmap` table (and pdfcpu2's renderer additionally consults `ToUnicode`). Destroying either mapping changes rendering.
-- **Fonts without embedded font programs** — pdfcpu2's rasterizer substitutes a fallback font selected through the `ToUnicode` mapping.
+- **Simple fonts** (plain TrueType/Type1 Latin text) — viewers resolve their glyphs through the font's `Encoding` **and** the font program's `cmap` table (and hspdf's renderer additionally consults `ToUnicode`). Destroying either mapping changes rendering.
+- **Fonts without embedded font programs** — hspdf's rasterizer substitutes a fallback font selected through the `ToUnicode` mapping.
 - **Font programs shared between a CID font and a simple font** — preserved, because the simple font needs the `cmap` table.
 
 Bare CFF programs (`Type1C`, `CIDFontType0C` in `FontFile3`) have no `cmap` table — only their `ToUnicode` CMap is garbage filled.
@@ -46,15 +46,15 @@ To also protect simple-font text, use [[Solidify]] (rasterizes the pages).
 ## Example session
 
 ```console
-$ pdfcpu2 obfuscate lecture.pdf lecture_obf.pdf
+$ hspdf obfuscate lecture.pdf lecture_obf.pdf
 obfuscating lecture.pdf
 writing lecture_obf.pdf...
 obfuscated 7 font program(s), 16 ToUnicode CMap(s), skipped 26 font(s)
 
-$ pdfcpu2 extract -m text lecture.pdf -        # original: clean text
+$ hspdf extract -m text lecture.pdf -        # original: clean text
 第 1 章 线性空间与线性变换 … h.cui@outlook.com
 
-$ pdfcpu2 extract -m text lecture_obf.pdf -    # obfuscated: CID fonts are garbage
+$ hspdf extract -m text lecture_obf.pdf -    # obfuscated: CID fonts are garbage
 锟斤拷锟斤拷锟斤拷 … h.cui@outlook.com          # (simple-font text remains readable)
 ```
 
@@ -67,8 +67,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {
@@ -96,4 +96,4 @@ func main() {
 
 - [[Solidify]] — rasterize pages, also protects simple-font text.
 - [[Text Extraction]] — what obfuscation defeats.
-- [[Fonts]] — font installation and the font model behind pdfcpu2.
+- [[Fonts]] — font installation and the font model behind hspdf.

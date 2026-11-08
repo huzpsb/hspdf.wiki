@@ -5,15 +5,15 @@ Build a new PDF from a **custom page sequence** — reorder, repeat, mirror. Unl
 ## Command line
 
 ```
-pdfcpu2 collect -p pageSelection inFile [outFile]
+hspdf collect -p pageSelection inFile [outFile]
 ```
 
 `-p` is **required** and may repeat pages:
 
 ```sh
-pdfcpu2 collect -p 1,3,5-7 in.pdf out.pdf     # exact sequence
-pdfcpu2 collect -p l-1 in.pdf out.pdf         # reversed document
-pdfcpu2 collect -p 1,1,2 in.pdf out.pdf       # repeats allowed
+hspdf collect -p 1,3,5-7 in.pdf out.pdf     # exact sequence
+hspdf collect -p l-1 in.pdf out.pdf         # reversed document
+hspdf collect -p 1,1,2 in.pdf out.pdf       # repeats allowed
 ```
 
 ## Go API
@@ -24,8 +24,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

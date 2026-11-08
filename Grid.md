@@ -5,16 +5,16 @@ Arrange PDF pages or images onto poster-like grid sheets — every output page i
 ## Command line
 
 ```
-pdfcpu2 grid [description] outFile m n inFile | imageFiles...
+hspdf grid [description] outFile m n inFile | imageFiles...
 ```
 
 `<description>` — defaults `"d:595 842, form:A4, o:rd, bo:on, ma:3, enforce:on"`; same entries as [[N-Up]] (`dim:`/`form:`, `o:` orientation, `enforce:`, `border:`, `margin:`).
 
 ```sh
-pdfcpu2 grid out.pdf 1 10 in.pdf              # 1 row x 10 cols film-strip
-pdfcpu2 grid 'p:LegalL' out.pdf 2 2 in.pdf    # 2x2 on Legal landscape
-pdfcpu2 grid 'o:rd' out.pdf 3 2 in.pdf        # 3 rows x 2 cols, right-down
-pdfcpu2 grid 'd:400 400' out.pdf 8 6 *.jpg    # images into 400x400 cells
+hspdf grid out.pdf 1 10 in.pdf              # 1 row x 10 cols film-strip
+hspdf grid 'p:LegalL' out.pdf 2 2 in.pdf    # 2x2 on Legal landscape
+hspdf grid 'o:rd' out.pdf 3 2 in.pdf        # 3 rows x 2 cols, right-down
+hspdf grid 'd:400 400' out.pdf 8 6 *.jpg    # images into 400x400 cells
 ```
 
 ## Go API
@@ -25,8 +25,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

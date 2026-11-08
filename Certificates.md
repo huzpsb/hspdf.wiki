@@ -5,11 +5,11 @@ Manage the **trusted certificate store** used for signature validation. Standard
 ## Command line
 
 ```sh
-pdfcpu2 certificates list                 # installed trusted certificates
-pdfcpu2 certificates list --json
-pdfcpu2 certificates import ca.pem        # .pem, .p7c, .cer, .crt
-pdfcpu2 certificates inspect ca.pem       # detailed dump
-pdfcpu2 certificates reset                # wipe back to empty (or EUTL snapshot)
+hspdf certificates list                 # installed trusted certificates
+hspdf certificates list --json
+hspdf certificates import ca.pem        # .pem, .p7c, .cer, .crt
+hspdf certificates inspect ca.pem       # detailed dump
+hspdf certificates reset                # wipe back to empty (or EUTL snapshot)
 ```
 
 ## Go API
@@ -21,7 +21,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/api"
 )
 
 func main() {

@@ -5,11 +5,11 @@ Validate digital signature integrity (certificate path, digest, revocation via C
 ## Command line
 
 ```sh
-pdfcpu2 signatures validate in.pdf
-pdfcpu2 signatures validate --all in.pdf     # certified, approval, usage rights, timestamps
-pdfcpu2 signatures validate --full in.pdf    # chains, revocation status, problems
-pdfcpu2 signatures remove in.pdf out.pdf
-cat signed.pdf | pdfcpu2 signatures validate -
+hspdf signatures validate in.pdf
+hspdf signatures validate --all in.pdf     # certified, approval, usage rights, timestamps
+hspdf signatures validate --full in.pdf    # chains, revocation status, problems
+hspdf signatures remove in.pdf out.pdf
+cat signed.pdf | hspdf signatures validate -
 ```
 
 Related configuration parameters (see [[Configuration]]): `timeoutCRL`, `timeoutOCSP`, `preferredCertRevocationChecker`. Trusted certificates come from the certificate store — see [[Certificates]].
@@ -23,8 +23,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {
@@ -56,3 +56,5 @@ func main() {
 ```
 
 > `merge` and `optimize` invalidate signatures by rewriting files — both offer `--rmsig` to strip them explicitly; see [[Merge]] / [[Optimize]].
+
+To **add** a timestamp, see [[Timestamp]].

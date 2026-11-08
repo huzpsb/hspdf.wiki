@@ -5,7 +5,7 @@ Check PDFs for specification compliance — the first command to run on any unkn
 ## Command line
 
 ```
-pdfcpu2 validate [-m strict|relaxed] [-l] [--opt] inFile...
+hspdf validate [-m strict|relaxed] [-l] [--opt] inFile...
 ```
 
 | Flag | Meaning |
@@ -17,10 +17,10 @@ pdfcpu2 validate [-m strict|relaxed] [-l] [--opt] inFile...
 | `inFile...` | multiple files; `-` reads from stdin |
 
 ```sh
-pdfcpu2 validate in.pdf
-pdfcpu2 validate -m strict in.pdf
-pdfcpu2 validate -l *.pdf
-cat in.pdf | pdfcpu2 validate -
+hspdf validate in.pdf
+hspdf validate -m strict in.pdf
+hspdf validate -l *.pdf
+cat in.pdf | hspdf validate -
 ```
 
 ## Go API
@@ -31,8 +31,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

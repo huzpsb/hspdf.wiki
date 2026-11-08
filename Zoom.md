@@ -5,7 +5,7 @@ Zoom in or out of selected pages by factor — or by specifying the margins you 
 ## Command line
 
 ```
-pdfcpu2 zoom [-p pageSelection] description inFile [outFile]
+hspdf zoom [-p pageSelection] description inFile [outFile]
 ```
 
 `<description>` — comma-separated:
@@ -18,9 +18,9 @@ pdfcpu2 zoom [-p pageSelection] description inFile [outFile]
 | `bgcol:` | background color when zooming out |
 
 ```sh
-pdfcpu2 zoom 'zf:1.5' in.pdf out.pdf             # 150%
-pdfcpu2 zoom 'm:-20' in.pdf out.pdf -u mm        # grow content by 20 mm per side
-pdfcpu2 zoom 'm:-10 -10, border:on' in.pdf out.pdf -u mm
+hspdf zoom 'zf:1.5' in.pdf out.pdf             # 150%
+hspdf zoom 'm:-20' in.pdf out.pdf -u mm        # grow content by 20 mm per side
+hspdf zoom 'm:-10 -10, border:on' in.pdf out.pdf -u mm
 ```
 
 ## Go API
@@ -31,9 +31,9 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/types"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/types"
 )
 
 func main() {

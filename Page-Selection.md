@@ -1,6 +1,6 @@
 # Page Selection
 
-Many commands accept `-p` / `--pages`. pdfcpu2 understands a small expression language for selecting pages.
+Many commands accept `-p` / `--pages`. hspdf understands a small expression language for selecting pages.
 
 ## Syntax
 
@@ -19,16 +19,16 @@ Many commands accept `-p` / `--pages`. pdfcpu2 understands a small expression la
 Print the full definition anytime:
 
 ```sh
-pdfcpu2 selectedpages
+hspdf selectedpages
 ```
 
 ## Command line
 
 ```sh
-pdfcpu2 rotate in.pdf 90 -p odd              # rotate odd pages
-pdfcpu2 trim -p 1-3,7- in.pdf out.pdf        # keep selection
-pdfcpu2 extract -m text -p l-2 in.pdf -      # careful: ranges are ascending; use 2-l
-pdfcpu2 nup out.pdf 9 img.jpg --pages=3-     # everything from page 3
+hspdf rotate in.pdf 90 -p odd              # rotate odd pages
+hspdf trim -p 1-3,7- in.pdf out.pdf        # keep selection
+hspdf extract -m text -p l-2 in.pdf -      # careful: ranges are ascending; use 2-l
+hspdf nup out.pdf 9 img.jpg --pages=3-     # everything from page 3
 ```
 
 > Page numbers are 1-based. Repeated pages in a *selection* are allowed only where a sequence is built ([[Collect]]); for processing commands duplicates are ignored.
@@ -43,8 +43,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

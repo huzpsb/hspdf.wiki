@@ -15,16 +15,16 @@ Cut selected pages into `n` equally sized pages — symmetric tiling for print. 
 ## Command line
 
 ```
-pdfcpu2 ndown [-p pageSelection] [description] n inFile outDir [outFile]
+hspdf ndown [-p pageSelection] [description] n inFile outDir [outFile]
 ```
 
 `<description>` — optional `margin:`, `bgcol:`, `border:` (glue area for reassembly).
 
 ```sh
-pdfcpu2 ndown 2 in.pdf outDir                 # halve every page
-pdfcpu2 ndown 4 in.pdf outDir                 # quarter every page
-pdfcpu2 ndown 'margin:1, bgcol:DarkGray, border:on' 4 in.pdf outDir -u cm
-cat poster.pdf | pdfcpu2 ndown 4 - /work/tiles
+hspdf ndown 2 in.pdf outDir                 # halve every page
+hspdf ndown 4 in.pdf outDir                 # quarter every page
+hspdf ndown 'margin:1, bgcol:DarkGray, border:on' 4 in.pdf outDir -u cm
+cat poster.pdf | hspdf ndown 4 - /work/tiles
 ```
 
 ## Go API
@@ -35,8 +35,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

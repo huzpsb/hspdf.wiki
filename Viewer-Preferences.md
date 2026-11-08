@@ -5,18 +5,18 @@ Fine-grained control over how the document is displayed and printed: window chro
 ## Command line
 
 ```sh
-pdfcpu2 viewerpref list in.pdf
-pdfcpu2 viewerpref list in.pdf --all     # including defaults
-pdfcpu2 viewerpref list in.pdf --json
+hspdf viewerpref list in.pdf
+hspdf viewerpref list in.pdf --all     # including defaults
+hspdf viewerpref list in.pdf --json
 
 # Set via JSON string ...
-pdfcpu2 viewerpref set in.pdf "{\"HideMenuBar\": true, \"CenterWindow\": true}"
-pdfcpu2 viewerpref set in.pdf '{"Duplex":"DuplexFlipLongEdge","NumCopies":2}'
+hspdf viewerpref set in.pdf "{\"HideMenuBar\": true, \"CenterWindow\": true}"
+hspdf viewerpref set in.pdf '{"Duplex":"DuplexFlipLongEdge","NumCopies":2}'
 
 # ... or JSON file
-pdfcpu2 viewerpref set in.pdf viewerpref.json
+hspdf viewerpref set in.pdf viewerpref.json
 
-pdfcpu2 viewerpref reset in.pdf
+hspdf viewerpref reset in.pdf
 ```
 
 `viewerpref.json` (every preference optional):
@@ -51,8 +51,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

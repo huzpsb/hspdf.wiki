@@ -5,17 +5,17 @@ Manage **portfolio entries** — PDF collections/packages (a.k.a. PDF portfolios
 ## Command line
 
 ```sh
-pdfcpu2 portfolio list in.pdf
-pdfcpu2 portfolio add in.pdf contract.pdf                     # add entry
-pdfcpu2 portfolio add in.pdf "intro.mp4, Product intro"       # with description
-pdfcpu2 portfolio extract in.pdf outDir
-pdfcpu2 portfolio remove in.pdf contract.pdf
+hspdf portfolio list in.pdf
+hspdf portfolio add in.pdf contract.pdf                     # add entry
+hspdf portfolio add in.pdf "intro.mp4, Product intro"       # with description
+hspdf portfolio extract in.pdf outDir
+hspdf portfolio remove in.pdf contract.pdf
 ```
 
 Pipeline:
 
 ```sh
-cat package.pdf | pdfcpu2 portfolio add - contract.pdf > package-with-contract.pdf
+cat package.pdf | hspdf portfolio add - contract.pdf > package-with-contract.pdf
 ```
 
 ## Go API
@@ -26,8 +26,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

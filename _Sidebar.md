@@ -1,4 +1,4 @@
-**pdfcpu2 wiki**
+**hspdf wiki**
 
 **Getting started**
 - [[Home]]
@@ -73,6 +73,7 @@
 - [[Decrypt]]
 - [[Change Password]]
 - [[Permissions]]
+- [[Timestamp]]
 
 **Viewer**
 - [[Page Layout]]

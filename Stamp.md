@@ -5,24 +5,24 @@ Stamp text, images or PDF pages **on top** of selected pages — headers, footer
 ## Command line
 
 ```
-pdfcpu2 stamp add|update|remove [string|file] [description] inFile outFile --mode text|image|pdf
+hspdf stamp add|update|remove [string|file] [description] inFile outFile --mode text|image|pdf
 ```
 
 ### Three stamp kinds
 
 ```sh
 # 1) Text
-pdfcpu2 stamp add "CONFIDENTIAL" "pos:tr, scale:.35 abs, op:.6" in.pdf out.pdf --mode text
-pdfcpu2 stamp add --mode text -- 'Page %p of %P' 'scale:1.0 abs, pos:bc, rot:0' in.pdf out.pdf
+hspdf stamp add "CONFIDENTIAL" "pos:tr, scale:.35 abs, op:.6" in.pdf out.pdf --mode text
+hspdf stamp add --mode text -- 'Page %p of %P' 'scale:1.0 abs, pos:bc, rot:0' in.pdf out.pdf
 #    %p = current page number (%p3 starts numbering at 3), %P = total pages
 
 # 2) Image (.jpg .jpeg .png .tif .tiff .webp)
-pdfcpu2 stamp add logo.png '' in.pdf out.pdf --mode image
+hspdf stamp add logo.png '' in.pdf out.pdf --mode image
 
 # 3) PDF
-pdfcpu2 stamp add 'stamp.pdf:3' '' in.pdf out.pdf --mode pdf          # page 3 onto every page
-pdfcpu2 stamp add 'stamp.pdf' '' in.pdf out.pdf --mode pdf            # multistamp
-pdfcpu2 stamp add 'stamp.pdf:2:3' '' in.pdf out.pdf --mode pdf        # multistamp: src page 2 starts at dest page 3
+hspdf stamp add 'stamp.pdf:3' '' in.pdf out.pdf --mode pdf          # page 3 onto every page
+hspdf stamp add 'stamp.pdf' '' in.pdf out.pdf --mode pdf            # multistamp
+hspdf stamp add 'stamp.pdf:2:3' '' in.pdf out.pdf --mode pdf        # multistamp: src page 2 starts at dest page 3
 ```
 
 ### Description string
@@ -31,7 +31,7 @@ Defaults `"font:Helvetica, points:24, rtl:off, pos:c, off:0,0 scale:0.5 rel, rot
 
 | Entry | Meaning |
 | --- | --- |
-| `font:` | see `pdfcpu2 fonts list`; `script:` for CJK without embedding big fonts (`Hans`, `Hant`, `Hira`, `Kana`, `Jpan`, `Hang`, `Kore`) |
+| `font:` | see `hspdf fonts list`; `script:` for CJK without embedding big fonts (`Hans`, `Hant`, `Hira`, `Kana`, `Jpan`, `Hang`, `Kore`) |
 | `points:` | font size (with absolute scaling only) |
 | `pos:` | anchor `tl tc tr l c r bl bc br` |
 | `off:` | offset `dx dy` |
@@ -46,8 +46,8 @@ Defaults `"font:Helvetica, points:24, rtl:off, pos:c, off:0,0 scale:0.5 rel, rot
 ### update / remove
 
 ```sh
-pdfcpu2 stamp update "APPROVED" "pos:tr, scale:.35 abs, op:.6" in.pdf out.pdf --mode text
-pdfcpu2 stamp remove in.pdf out.pdf
+hspdf stamp update "APPROVED" "pos:tr, scale:.35 abs, op:.6" in.pdf out.pdf --mode text
+hspdf stamp remove in.pdf out.pdf
 ```
 
 ## Go API
@@ -58,8 +58,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

@@ -5,16 +5,16 @@ Export selected pages as **single-page PDFs**.
 ## Command line
 
 ```sh
-pdfcpu2 extract -m page in.pdf outDir             # every page
-pdfcpu2 extract -m page -p 3 in.pdf outDir        # page 3 -> in_3.pdf
-pdfcpu2 extract -m page -p 3 in.pdf -             # page 3 to STDOUT (needs exactly one page)
+hspdf extract -m page in.pdf outDir             # every page
+hspdf extract -m page -p 3 in.pdf outDir        # page 3 -> in_3.pdf
+hspdf extract -m page -p 3 in.pdf -             # page 3 to STDOUT (needs exactly one page)
 ```
 
 The stdout form makes it pipe-friendly:
 
 ```sh
 aws s3 cp s3://bucket/contract.pdf - \
-  | pdfcpu2 extract -m page -p 3 - - \
+  | hspdf extract -m page -p 3 - - \
   | aws s3 cp - s3://bucket/pages/contract-page-3.pdf
 ```
 
@@ -28,8 +28,8 @@ import (
 	"io"
 	"os"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

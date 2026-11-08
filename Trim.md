@@ -5,15 +5,15 @@ Generate a trimmed version of a PDF containing only the selected pages. (For bui
 ## Command line
 
 ```
-pdfcpu2 trim -p pageSelection inFile [outFile]
+hspdf trim -p pageSelection inFile [outFile]
 ```
 
 `-p` is **required**. Omit `outFile` to overwrite `inFile` (needs `--force` if it exists).
 
 ```sh
-pdfcpu2 trim -p 1-12 in.pdf out.pdf
-pdfcpu2 trim -p 1,3-5,l in.pdf out.pdf
-cat filing.pdf | pdfcpu2 trim -p 1-12 - - > filing-trimmed.pdf
+hspdf trim -p 1-12 in.pdf out.pdf
+hspdf trim -p 1,3-5,l in.pdf out.pdf
+cat filing.pdf | hspdf trim -p 1-12 - - > filing-trimmed.pdf
 ```
 
 ## Go API
@@ -24,8 +24,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

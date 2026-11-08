@@ -5,19 +5,19 @@ Manage the document outline (bookmarks): list, export/import as JSON, remove.
 ## Command line
 
 ```sh
-pdfcpu2 bookmarks list in.pdf                    # plain
-pdfcpu2 bookmarks export in.pdf bookmarks.json   # JSON, editable
-pdfcpu2 bookmarks import in.pdf bookmarks.json out.pdf
-pdfcpu2 bookmarks import --replace in.pdf bookmarks.json out.pdf
-pdfcpu2 bookmarks remove in.pdf out.pdf
+hspdf bookmarks list in.pdf                    # plain
+hspdf bookmarks export in.pdf bookmarks.json   # JSON, editable
+hspdf bookmarks import in.pdf bookmarks.json out.pdf
+hspdf bookmarks import --replace in.pdf bookmarks.json out.pdf
+hspdf bookmarks remove in.pdf out.pdf
 ```
 
 The export JSON is a tree of bookmarks — `title`, destination (`page`, `x/y/zoom` or named), color, style and children. Edit it by hand or generate it programmatically, then import. Workflow:
 
 ```sh
-cat product.pdf | pdfcpu2 bookmarks export - bookmarks.json
+cat product.pdf | hspdf bookmarks export - bookmarks.json
 # ...edit bookmarks.json...
-pdfcpu2 bookmarks import --replace product.pdf bookmarks.json product2.pdf
+hspdf bookmarks import --replace product.pdf bookmarks.json product2.pdf
 ```
 
 **Tip:** `merge` creates wrapper bookmarks automatically (`-b=false` to skip, `--bookmark-mode preserve` to keep input trees) — see [[Merge]].
@@ -31,9 +31,9 @@ import (
 	"context"
 	"os"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

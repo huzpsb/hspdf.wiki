@@ -3,8 +3,8 @@
 `ocr` embeds an **invisible OCR text layer** into scanned PDFs — fully offline, inside the same single binary that does everything else. After OCR, scans become searchable, selectable, copy-pastable and machine-extractable.
 
 ```sh
-pdfcpu2 ocr scan.pdf scan_ocr.pdf
-pdfcpu2 extract -m text scan_ocr.pdf -    # now yields real text
+hspdf ocr scan.pdf scan_ocr.pdf
+hspdf extract -m text scan_ocr.pdf -    # now yields real text
 ```
 
 ## How it works
@@ -16,7 +16,7 @@ pdfcpu2 extract -m text scan_ocr.pdf -    # now yields real text
 
 ## Models
 
-pdfcpu2 embeds the **PP-OCRv6 tiny** det+rec models (`ppocr.bin`, ~6 MB, fp32), converted from PaddlePaddle's official ONNX releases. Inference runs on a **pure Go engine** — no cgo, no ONNX runtime, no Python, no SIMD intrinsics; scalar fp32 math, parallelized across goroutines.
+hspdf embeds the **PP-OCRv6 tiny** det+rec models (`ppocr.bin`, ~6 MB, fp32), converted from PaddlePaddle's official ONNX releases. Inference runs on a **pure Go engine** — no cgo, no ONNX runtime, no Python, no SIMD intrinsics; scalar fp32 math, parallelized across goroutines.
 
 Supported scripts: **Chinese and English** (the PP-OCR `ch` model family), including digits, punctuation and mixed CJK/Latin lines.
 
@@ -39,12 +39,12 @@ On PaddlePaddle's published benchmark ([model card](https://www.modelscope.cn/mo
 
 And unlike any API-based model: no network, no tokens, no per-page cost, no rate limits, no data leaving your machine.
 
-![PP-OCR benchmark](https://raw.githubusercontent.com/wiki/huzpsb/pdfcpu2/ppocr-benchmark.png)
+![PP-OCR benchmark](https://raw.githubusercontent.com/wiki/huzpsb/hspdf/ppocr-benchmark.png)
 
 ## Command line
 
 ```
-pdfcpu2 ocr inFile outFile [-pages pageSelection] [password flags]
+hspdf ocr inFile outFile [-pages pageSelection] [password flags]
 ```
 
 | Arg | Meaning |
@@ -58,13 +58,13 @@ Examples:
 
 ```sh
 # Full document
-pdfcpu2 ocr scan.pdf scan_ocr.pdf
+hspdf ocr scan.pdf scan_ocr.pdf
 
 # First 10 pages only
-pdfcpu2 ocr scan.pdf scan_ocr.pdf -pages 1-10
+hspdf ocr scan.pdf scan_ocr.pdf -pages 1-10
 
 # Encrypted input
-pdfcpu2 ocr --upw secret scan.pdf scan_ocr.pdf
+hspdf ocr --upw secret scan.pdf scan_ocr.pdf
 ```
 
 ## Go API
@@ -76,8 +76,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {
@@ -99,14 +99,14 @@ func main() {
 **Scans → searchable archive:**
 
 ```sh
-pdfcpu2 ocr scan.pdf scan_ocr.pdf
-pdfcpu2 optimize scan_ocr.pdf scan_final.pdf
+hspdf ocr scan.pdf scan_ocr.pdf
+hspdf optimize scan_ocr.pdf scan_final.pdf
 ```
 
 **Scans → text for RAG / LLM ingestion** (no viewer needed):
 
 ```sh
-pdfcpu2 ocr scan.pdf scan_ocr.pdf && pdfcpu2 extract -m text scan_ocr.pdf corpus/scan.txt
+hspdf ocr scan.pdf scan_ocr.pdf && hspdf extract -m text scan_ocr.pdf corpus/scan.txt
 ```
 
 **Mixed digital + scanned document:** `ocr` only touches pages with image content; digital pages keep their existing (superior) text layer. Just run it on the whole file.

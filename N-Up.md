@@ -15,7 +15,7 @@ Rearrange existing PDF pages (or images) into page grids — 2, 3, 4, 8, 9, 12 o
 ## Command line
 
 ```
-pdfcpu2 nup [description] outFile n inFile | imageFiles...
+hspdf nup [description] outFile n inFile | imageFiles...
 ```
 
 `<description>` — defaults `"di:595 842, form:A4, or:rd, bo:on, ma:3, enforce:on"`:
@@ -29,11 +29,11 @@ pdfcpu2 nup [description] outFile n inFile | imageFiles...
 | `ma:` margin | content margin in display units |
 
 ```sh
-pdfcpu2 nup out.pdf 4 in.pdf                      # 2x2 handout, A4
-pdfcpu2 nup out.pdf 6 in.pdf --pages=3-           # pages 3.. into 3x2 grids
-pdfcpu2 nup out.pdf 9 logo.jpg                    # 3x3 grid of one image
-pdfcpu2 nup 'form:Tabloid' out.pdf 4 *.jpg        # images on Tabloid sheets
-cat handout.pdf | pdfcpu2 nup - 4 - > handout4.pdf
+hspdf nup out.pdf 4 in.pdf                      # 2x2 handout, A4
+hspdf nup out.pdf 6 in.pdf --pages=3-           # pages 3.. into 3x2 grids
+hspdf nup out.pdf 9 logo.jpg                    # 3x3 grid of one image
+hspdf nup 'form:Tabloid' out.pdf 4 *.jpg        # images on Tabloid sheets
+cat handout.pdf | hspdf nup - 4 - > handout4.pdf
 ```
 
 ## Go API
@@ -44,8 +44,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/model"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/model"
 )
 
 func main() {

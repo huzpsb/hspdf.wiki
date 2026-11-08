@@ -5,7 +5,7 @@ Print the list of supported paper sizes — the reference for every `-u`, `forms
 ## Command line
 
 ```sh
-pdfcpu2 paper
+hspdf paper
 ```
 
 Output includes ISO A/B/C series, US (Letter, Legal, Ledger, Tabloid, Statement, Executive), arch series and more.
@@ -21,9 +21,9 @@ Many commands take a form size, optionally with orientation enforced:
 | `A4P`, `TabloidP` | portrait enforced |
 
 ```sh
-pdfcpu2 nup 'form:A3L' out.pdf 4 in.pdf
-pdfcpu2 import 'f:Letter, pos:c' out.pdf photo.jpg
-pdfcpu2 resize 'form:A4' in.pdf out.pdf
+hspdf nup 'form:A3L' out.pdf 4 in.pdf
+hspdf import 'f:Letter, pos:c' out.pdf photo.jpg
+hspdf resize 'form:A4' in.pdf out.pdf
 ```
 
 Alternative to named sizes: explicit `dim: <width> <height>` in the chosen display unit (points by default, see `-u`).

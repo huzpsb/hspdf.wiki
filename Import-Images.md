@@ -5,7 +5,7 @@ Turn image files into a PDF page sequence — the quickest way to build a PDF fr
 ## Command line
 
 ```
-pdfcpu2 import [description] outFile imageFile...
+hspdf import [description] outFile imageFile...
 ```
 
 Supported formats: JPEG, PNG, TIFF (incl. multi-page), WebP. `-` reads one image from stdin; `-` writes the PDF to stdout.
@@ -24,10 +24,10 @@ Supported formats: JPEG, PNG, TIFF (incl. multi-page), WebP. `-` reads one image
 | `bgcol:` | background color |
 
 ```sh
-pdfcpu2 import img.pdf img.jpg                    # one image, page = image size
-pdfcpu2 import 'f:A5, pos:c' out.pdf *.jpg        # centered on A5
-pdfcpu2 import 'pos:full, dpi:300' out.pdf scan*.png
-cat logo.png | pdfcpu2 import - - > logo.pdf      # stdin -> stdout
+hspdf import img.pdf img.jpg                    # one image, page = image size
+hspdf import 'f:A5, pos:c' out.pdf *.jpg        # centered on A5
+hspdf import 'pos:full, dpi:300' out.pdf scan*.png
+cat logo.png | hspdf import - - > logo.pdf      # stdin -> stdout
 ```
 
 ## Go API
@@ -38,8 +38,8 @@ package main
 import (
 	"context"
 
-	"github.com/huzpsb/pdfcpu2/pkg/api"
-	"github.com/huzpsb/pdfcpu2/pkg/pdfcpu/types"
+	"github.com/huzpsb/hspdf/pkg/api"
+	"github.com/huzpsb/hspdf/pkg/pdfcpu/types"
 )
 
 func main() {
